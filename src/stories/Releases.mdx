@@ -1,0 +1,140 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import pkg from "../../package.json";
+
+<Meta title="Releases" />
+
+# Releases
+
+Versão atual da lib: **{pkg.version}**
+
+Para atualizar no projeto:
+
+```bash
+npm install @drogal/drogal.internal.ui@latest
+```
+
+O que mudou em cada versão, da mais nova para a mais antiga. A cada versão publicada, acrescente uma seção no topo desta página (`src/stories/Releases.mdx`).
+
+---
+
+## 0.0.41 (30/11/2026)
+
+Todas as props novas são opcionais e têm o comportamento de antes como padrão, então quem só atualizar a versão não vê nada mudar na tela. O único ponto de atenção está em "Labels dos inputs", no fim desta seção.
+
+### Toast (componente novo)
+
+Aviso que aparece por cima da tela e some sozinho, no padrão "Venda/Toast" do Figma: só o texto, na cor do tipo, sem ícone e sem botão de fechar.
+
+```tsx
+const toast = useRef<PureToast>(null);
+
+<Toast ref={toast} />
+
+toast.current?.show({ severity: 'success', summary: 'Cancelamento da nota 001284 confirmado pela SEFAZ.' });
+```
+
+- Tipos: `success`, `error` e `info` com as cores do Figma, e `warn` com as cores do Tag de aviso.
+- Aparece no canto inferior direito. Para mudar o lado, use `position`.
+- Cada aviso fica 3 segundos na tela. Para mudar, passe `life` (em milissegundos) no `show`. Com `sticky: true` o aviso não some sozinho e sai com `clear()` ou `remove(aviso)`.
+- A story "Com Provider (global)" mostra como montar um `ToastProvider` com `useToast()` no projeto, para ter um Toast só para o app inteiro.
+
+### InputSwitch: variante `segmented`
+
+Escolha de uma opção entre duas ou mais, com o destaque deslizando até a escolhida (ex.: "Pessoa física" / "Pessoa jurídica").
+
+```tsx
+<InputSwitch
+  variant="segmented"
+  options={[{ label: 'Pessoa física', value: 'pf' }, { label: 'Pessoa jurídica', value: 'pj' }]}
+  value={tipo}
+  onValueChange={setTipo}
+/>
+```
+
+- Cada opção pode ter `disabled`, e o `disabled` do componente bloqueia o grupo todo.
+- Funciona pelo teclado: Tab entra no grupo, as setas trocam a opção, Home e End vão para a primeira e a última.
+- O tipo `InputSwitchOption` passou a ser exportado.
+- O `checked` passou a ser opcional no tipo, porque o `segmented` não usa. Nas variantes `default` e `card` ele continua sendo o valor do switch.
+
+### Tag: cores próprias
+
+Novas props `backgroundColor` e `textColor`, para cores fora das severidades. Aceitam qualquer cor CSS, inclusive as variáveis do tema, e valem por cima da `severity` e da `variant`.
+
+```tsx
+<Tag value="Promoção" backgroundColor="var(--purple-100)" textColor="var(--purple-700)" />
+```
+
+### DataTable: `hideRowLines` e `headerVariant`
+
+- `hideRowLines` tira as linhas entre as linhas da tabela e a linha abaixo do cabeçalho, que ganha fundo `#F4F7FB` (como em "Itens da nota", no detalhe da nota fiscal).
+- `headerVariant="card"` deixa o cabeçalho como nas listas de Clientes e de Notas fiscais: bloco de 40px, fundo `#F4F7FB`, cantos de 4px e texto de 12px em `#5A707F`.
+- O tipo `DataTableProps` passou a ser exportado, junto com `DataTableHeaderVariant`.
+
+```tsx
+<DataTable value={clientes} headerVariant="card">...</DataTable>
+<DataTable value={itens} hideRowLines>...</DataTable>
+```
+
+### `classNameTitle` nos inputs
+
+Classe extra no título (o `label`) dos inputs. Funciona no InputText, InputTextArea, InputNumber, InputPassword, AutoComplete, Calendar, Dropdown, MultiSelect, Editor e InputSwitch (no `card`, vai no título da caixa).
+
+```tsx
+<InputText title="Nome do cliente" classNameTitle="text-primary font-bold" />
+```
+
+### BgFrame: ícone alinhado ao título
+
+Com `icon`, `title` e `subtitle` juntos, o ícone agora fica centralizado só com a linha do título, e o subtítulo vai embaixo, alinhado ao texto do título. Antes o ícone ficava no meio dos dois. Sem subtítulo, nada muda.
+
+### Labels dos inputs
+
+O `label` dos inputs não tem mais a classe `text-bluegray-500`. A cor é a mesma, agora definida no CSS do `drg-label-input`. A troca foi feita para o `classNameTitle` conseguir mudar a cor do título. Se algum projeto usava `text-bluegray-500` para encontrar ou estilizar esse label, troque por `drg-label-input`.
+
+### Stories
+
+- Toast: o "Show code" de cada story mostra o código usado no exemplo, com os imports da lib.
+- DataTable: stories "Sem linhas entre os conteúdos" e "Cabeçalho card".
+- BgFrame: story "Card com ícone e subtítulo".
+
+---
+
+## 0.0.40 (26/11/2026)
+
+### Ícones novos
+
+Ícones das telas do Sistema de Vendas que não existiam na lib. Use pelo nome da classe, como os outros (ex.: `drg-outlined-lucide_user`).
+
+- `medication`, `barcode_scanner`, `qr_code_2` e `package`.
+- `symbols_delete`, `symbols_payments`, `symbols_person` e `symbols_search`.
+- 31 ícones `lucide_*`: `alert_triangle`, `calendar`, `card`, `cash`, `check`, `check_circle`, `chevron_down`, `chevron_left`, `chevron_right`, `circle`, `clock`, `copy`, `download`, `edit`, `eye`, `file_text`, `link`, `list`, `lock`, `package`, `plus`, `qr_code`, `refresh`, `search`, `star`, `upload`, `user`, `users`, `wallet`, `wifi_off` e `x`.
+
+### Classes nos componentes
+
+- BgFrame: `classNameTitle`, `classNameSubtitle` e `classNameIcon`.
+- EmptyState: `classNameTitle` e `classNameIcon`.
+- Icon: o `className` passou a ser somado às classes do ícone. Antes ele substituía, e o ícone sumia.
+
+---
+
+## 0.0.39 (25/11/2026)
+
+Componentes do Sistema de Vendas montados sobre a lib.
+
+### Componentes novos
+
+`Tag`, `Message`, `Menu`, `ProgressBar`, `StatusIndicator`, `Result`, `EmptyState`, `DescriptionList`, `SummaryStat`, `PageHeader`, `ProcessSteps`, `FileUpload` (com `FileItem` e `formatFileSize`) e `OptionCard`.
+
+### Componentes que ganharam opções
+
+- BgFrame: variante `card`, com `icon` e `actions`.
+- InputSwitch: variante `card` (caixa clicável com título e descrição).
+- InputNumber: `compact`, o seletor de quantidade "− 1 +".
+- Paginator: `compact`, a versão "‹ 1 2 3 … 156 ›".
+- SideMenu: `variant="compact"`.
+- Header: `end`, para conteúdo à direita.
+- Inputs: `helpText`, `error` e `required`, com a mensagem abaixo do campo.
+
+### Stories
+
+Pasta "Balcão Vendas", com as telas do Sistema de Vendas montadas com a lib e o código de cada uma no "Show code".
