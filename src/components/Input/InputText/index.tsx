@@ -22,10 +22,12 @@ import { useFieldMessage, type FieldMessageProps } from "../../Label/InputFieldW
 
 export interface InputTextDrgProps extends InputTextProps, FieldMessageProps {
   title: string;
+  /** Classe extra no título (o `label`), somada a `drg-label-input`. Ex.: mudar cor, tamanho ou peso. */
+  classNameTitle?: string;
   disabled?: boolean;
 }
 
-export const InputText = ({ helpText, error, ...props }: InputTextDrgProps) => {
+export const InputText = ({ helpText, error, classNameTitle, ...props }: InputTextDrgProps) => {
   const field = useFieldMessage({ helpText, error, invalid: props.invalid, describedBy: props["aria-describedby"] });
 
   const { disabled } = props;
@@ -33,6 +35,7 @@ export const InputText = ({ helpText, error, ...props }: InputTextDrgProps) => {
   return (
     <InputFieldWrapper
       title={props.title}
+      classNameTitle={classNameTitle}
       name={props.name}
       required={props.required}
       helpText={helpText}

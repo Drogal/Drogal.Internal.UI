@@ -5,6 +5,8 @@ import { useFieldMessage, type FieldMessageProps } from "../../Label/InputFieldW
 
 interface ExtendedProps extends CalendarProps, FieldMessageProps {
   title: string;
+  /** Classe extra no título (o `label`), somada a `drg-label-input`. Ex.: mudar cor, tamanho ou peso. */
+  classNameTitle?: string;
 }
 
 /**
@@ -16,13 +18,14 @@ interface ExtendedProps extends CalendarProps, FieldMessageProps {
  * Encapsula o componente `Calendar` do PrimeReact,
  * mantendo total compatibilidade com suas props originais.
  */
-export const Calendar = ({ helpText, error, ...props }: ExtendedProps) => {
+export const Calendar = ({ helpText, error, classNameTitle, ...props }: ExtendedProps) => {
   // O Calendar do PrimeReact não repassa aria-describedby ao input interno; só o invalid é ligado.
   const field = useFieldMessage({ helpText, error, invalid: props.invalid });
   const { disabled } = props;
   return (
     <InputFieldWrapper
       title={props.title}
+      classNameTitle={classNameTitle}
       name={props.name}
       required={props.required}
       helpText={helpText}

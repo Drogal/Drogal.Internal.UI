@@ -10,6 +10,16 @@ export interface TagProps extends PureTagProps {
    * @default 'solid'
    */
   variant?: TagVariant;
+  /**
+   * Cor de fundo própria (qualquer cor CSS, ex.: `#ede7f6` ou `var(--purple-100)`).
+   * Vale por cima da `severity` e da `variant`.
+   */
+  backgroundColor?: string;
+  /**
+   * Cor do texto e do ícone (qualquer cor CSS, ex.: `#5e35b1` ou `var(--purple-700)`).
+   * Vale por cima da `severity` e da `variant`.
+   */
+  textColor?: string;
 }
 
 /**
@@ -20,11 +30,13 @@ export interface TagProps extends PureTagProps {
  *
  * Encapsula o componente `Tag` do PrimeReact, mantendo compatibilidade
  * com suas props originais, e acrescenta a variante `subtle`.
+ *
+ * Para uma cor fora das severidades, use `backgroundColor` e `textColor`.
  */
-export const Tag = ({ variant = "solid", className, ...props }: TagProps) => {
+export const Tag = ({ variant = "solid", backgroundColor, textColor, className, style, ...props }: TagProps) => {
   const classes = ["drg-tag", variant === "subtle" ? "drg-tag--subtle" : "", className]
     .filter(Boolean)
     .join(" ");
 
-  return <PureTag {...props} className={classes} />;
+  return <PureTag {...props} className={classes} style={{ backgroundColor, color: textColor, ...style }} />;
 };

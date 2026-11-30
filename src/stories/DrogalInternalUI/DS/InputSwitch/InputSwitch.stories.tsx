@@ -18,6 +18,11 @@ const meta = {
   },
   tags: ['autodocs'],
   argTypes: {
+    classNameTitle: {
+      control: 'text',
+      description: 'Classe extra no título. No <code>default</code> e no <code>segmented</code> vai no <code>label</code>; no <code>card</code>, no título da caixa (ex.: <code>text-primary font-bold</code>).',
+      table: { type: { summary: 'string' } },
+    },
     title: {
       control: 'text',
       description: 'Rótulo. No `default` fica acima do switch; no `card`, ao lado, como título.',
@@ -30,9 +35,24 @@ const meta = {
     },
     variant: {
       control: 'select',
-      options: ['default', 'card'],
+      options: ['default', 'card', 'segmented'],
       description: 'Variante visual',
-      table: { type: { summary: "'default' | 'card'" }, defaultValue: { summary: 'default' } },
+      table: { type: { summary: "'default' | 'card' | 'segmented'" }, defaultValue: { summary: 'default' } },
+    },
+    options: {
+      control: 'object',
+      description: 'Opções do `segmented` (duas ou mais)',
+      table: { type: { summary: '{ label, value, disabled? }[]' } },
+    },
+    value: {
+      control: 'text',
+      description: 'Opção selecionada no `segmented`',
+      table: { type: { summary: 'string | number' } },
+    },
+    onValueChange: {
+      action: 'onValueChange',
+      description: 'Chamado ao escolher uma opção no `segmented`, com o `value` dela',
+      table: { type: { summary: '(value: string | number) => void' } },
     },
     checked: {
       control: 'boolean',
@@ -94,3 +114,88 @@ export const ToggleFieldDesabilitado: Story = {
   args: { ...ToggleField.args, disabled: true },
   render: ToggleField.render,
 };
+
+const SegmentedControlled = (args: InputSwitchDrgProps) => {
+  const [value, setValue] = useState(args.value);
+  return (
+    <div style={{ width: '44rem', maxWidth: '100%' }}>
+      <InputSwitch
+        {...args}
+        variant="segmented"
+        value={value}
+        onValueChange={(next) => {
+          setValue(next);
+          args.onValueChange?.(next);
+        }}
+      />
+    </div>
+  );
+};
+
+export const Segmentado: Story = {
+  args: {
+    options: [
+      { label: 'Pessoa física', value: 'pf' },
+      { label: 'Pessoa jurídica', value: 'pj' },
+    ],
+    value: 'pj',
+  },
+  render: (args) => <SegmentedControlled {...args} />,
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'Variante <code>segmented</code>: uma opção entre duas ou mais, com o destaque deslizando até a escolhida. Controle com <code>value</code> e <code>onValueChange</code>. Pelo teclado, Tab entra no grupo e as setas trocam a opção.',
+      },
+    },
+  },
+};
+
+export const SegmentadoComTresOpcoes: Story = {
+  args: {
+    title: 'Modalidade de entrega',
+    options: [
+      { label: 'Retirar na loja', value: 'retirada' },
+      { label: 'Entrega', value: 'entrega' },
+      { label: 'Motoboy', value: 'motoboy' },
+    ],
+    value: 'retirada',
+  },
+  render: (args) => <SegmentedControlled {...args} />,
+  parameters: {
+    docs: {
+      description: { story: 'Com <code>title</code>, o rótulo aparece acima, como nos outros campos.' },
+    },
+  },
+};
+
+export const SegmentadoComOpcaoDesabilitada: Story = {
+  args: {
+    options: [
+      { label: 'PIX', value: 'pix' },
+      { label: 'Cartão', value: 'cartao' },
+      { label: 'Dinheiro', value: 'dinheiro' },
+      { label: 'Convênio', value: 'convenio', disabled: true },
+    ],
+    value: 'pix',
+  },
+  render: (args) => <SegmentedControlled {...args} />,
+  parameters: {
+    docs: {
+      description: { story: 'Uma opção com <code>disabled</code> fica apagada e as setas do teclado pulam por ela.' },
+    },
+  },
+};
+
+export const SegmentadoDesabilitado: Story = {
+  args: {
+    disabled: true,
+    options: [
+      { label: 'Pessoa física', value: 'pf' },
+      { label: 'Pessoa jurídica', value: 'pj' },
+    ],
+    value: 'pf',
+  },
+  render: (args) => <SegmentedControlled {...args} />,
+};
+

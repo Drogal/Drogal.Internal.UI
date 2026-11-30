@@ -6,6 +6,8 @@ import { useFieldMessage, type FieldMessageProps } from "../../Label/InputFieldW
 
 export interface InputNumberDrgProps extends InputNumberProps, FieldMessageProps {
   title?: string;
+  /** Classe extra no título (o `label`), somada a `drg-label-input`. Ex.: mudar cor, tamanho ou peso. */
+  classNameTitle?: string;
   /**
    * Versão compacta "− 1 +", com os botões na horizontal, para quantidades em tabelas
    * (ex.: carrinho). Liga `showButtons` e `buttonLayout="horizontal"` e usa os ícones do DS.
@@ -30,7 +32,7 @@ const LIMIT_CLASS = "drg-inputnumber__button--limit";
  * Encapsula o componente `InputNumber` do PrimeReact,
  * mantendo total compatibilidade com suas props originais.
  */
-export const InputNumber = ({ helpText, error, compact = false, ...props }: InputNumberDrgProps) => {
+export const InputNumber = ({ helpText, error, compact = false, classNameTitle, ...props }: InputNumberDrgProps) => {
   const field = useFieldMessage({ helpText, error, invalid: props.invalid, describedBy: props["aria-describedby"] });
   const { disabled, value, min, max } = props;
 
@@ -59,6 +61,7 @@ export const InputNumber = ({ helpText, error, compact = false, ...props }: Inpu
   return (
     <InputFieldWrapper
       title={props.title}
+      classNameTitle={classNameTitle}
       name={props.name}
       required={props.required}
       helpText={helpText}

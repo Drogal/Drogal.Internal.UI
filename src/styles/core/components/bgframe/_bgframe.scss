@@ -20,6 +20,20 @@
     min-width: 0;
   }
 
+  // Com ícone: o ícone na primeira coluna, centralizado só com a linha do título,
+  // e o título e o subtítulo na segunda coluna.
+  &__heading--with-icon {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: 0.5rem;
+    align-items: center;
+
+    .drg-bg-frame__title,
+    .drg-bg-frame__subtitle {
+      grid-column: 2;
+    }
+  }
+
   &__icon {
     display: inline-flex;
     flex-shrink: 0;
@@ -84,7 +98,7 @@
     }
 
     .drg-bg-frame__heading {
-      gap: 0.25rem;
+      row-gap: 0.25rem;
     }
 
     .drg-bg-frame__icon,

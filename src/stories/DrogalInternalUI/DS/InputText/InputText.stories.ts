@@ -134,6 +134,13 @@ const meta = {
         type: { summary: 'string' },
       },
     },
+    classNameTitle: {
+      control: 'text',
+      description: 'Classe extra no título (o <code>label</code>), somada a <code>drg-label-input</code>. Aceita classes do projeto ou utilitários do PrimeFlex (ex.: <code>text-primary font-bold</code>).',
+      table: {
+        type: { summary: 'string' },
+      },
+    },
     keyfilter: {
       control: 'select',
       options: ['int', 'num', 'money', 'alpha', 'alphanum', 'hex', 'email'],
@@ -343,5 +350,40 @@ export const ComErro: Story = {
     required: true,
     defaultValue: '12.345.678/0001-90',
     error: 'CNPJ inválido. Confira os dígitos.',
+  },
+};
+
+export const TituloComClassName: Story = {
+  name: 'Título com className',
+  args: {
+    title: 'Nome do cliente',
+    name: 'nomeCliente',
+    placeholder: 'Digite o nome',
+    classNameTitle: 'text-primary font-bold',
+  },
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'O <code>classNameTitle</code> vai só no título. Aqui, utilitários do PrimeFlex deixam o título azul e em negrito; uma classe do projeto também funciona.',
+      },
+    },
+  },
+};
+
+export const TituloMenorEmCaixaAlta: Story = {
+  name: 'Título menor, em caixa alta',
+  args: {
+    title: 'CNPJ',
+    name: 'cnpjTitulo',
+    placeholder: '12.345.678/0001-90',
+    classNameTitle: 'text-xs uppercase text-500',
+  },
+  parameters: {
+    docs: {
+      description: {
+        story: 'Tamanho, caixa e cor do título trocados só pela classe, sem mexer no campo.',
+      },
+    },
   },
 };

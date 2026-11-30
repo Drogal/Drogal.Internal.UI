@@ -4,6 +4,8 @@ import type { FieldMessageProps } from "./useFieldMessage";
 
 interface InputFieldWrapperProps extends FieldMessageProps {
   title?: string;
+  /** Classe extra no label do título, somada a `drg-label-input`. */
+  classNameTitle?: string;
   name?: string;
   /** Mostra o asterisco de obrigatório ao lado do label. */
   required?: boolean;
@@ -22,7 +24,7 @@ interface InputFieldWrapperProps extends FieldMessageProps {
  * Sem nenhum deles, renderiza apenas o input, sem wrapper, para não
  * reservar o espaço do label.
  */
-const InputFieldWrapper = ({ title, name, required, helpText, error, messageId, children }: InputFieldWrapperProps) => {
+const InputFieldWrapper = ({ title, classNameTitle, name, required, helpText, error, messageId, children }: InputFieldWrapperProps) => {
   const hasTitle = Boolean(title?.trim());
   const message = error || helpText;
 
@@ -32,7 +34,7 @@ const InputFieldWrapper = ({ title, name, required, helpText, error, messageId, 
 
   return (
     <div className={`drg-input-spacing${error ? " drg-field--invalid" : ""}`}>
-      {hasTitle && <LabelInput title={title as string} name={name} required={required} />}
+      {hasTitle && <LabelInput title={title as string} name={name} required={required} className={classNameTitle} />}
       {message ? (
         <div className="drg-field__control">
           {children}

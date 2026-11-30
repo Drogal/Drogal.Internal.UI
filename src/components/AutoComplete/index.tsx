@@ -6,6 +6,8 @@ import { useFieldMessage, type FieldMessageProps } from "../Label/InputFieldWrap
 // @ts-ignore: Ignore next line for documentation generation
 interface ExtendedProps extends AutoCompleteProps, FieldMessageProps {
   title: string;
+  /** Classe extra no título (o `label`), somada a `drg-label-input`. Ex.: mudar cor, tamanho ou peso. */
+  classNameTitle?: string;
   multiple?: boolean;
 }
 
@@ -16,12 +18,13 @@ interface ExtendedProps extends AutoCompleteProps, FieldMessageProps {
  * Encapsula o componente `AutoComplete` do PrimeReact,
  * mantendo total compatibilidade com suas props originais.
  */
-export const AutoComplete = ({ helpText, error, ...props }: ExtendedProps) => {
+export const AutoComplete = ({ helpText, error, classNameTitle, ...props }: ExtendedProps) => {
   const field = useFieldMessage({ helpText, error, invalid: props.invalid, describedBy: props["aria-describedby"] });
   const { disabled } = props;
   return (
     <InputFieldWrapper
       title={props.title}
+      classNameTitle={classNameTitle}
       name={props.name}
       required={props.required}
       helpText={helpText}

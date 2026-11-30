@@ -1,6 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import '../../../../theme.css'
+import source from './DataTable.stories.tsx?raw';
+import { sourceDocs } from '../../BalcaoVendas/shared/source';
 import { DataTable } from '../../../../components/DataTable';
 import { Column } from 'primereact/column';
 import { useState } from 'react';
@@ -196,6 +198,23 @@ const meta = {
     showGridlines: {
       control: 'boolean',
       description: 'Whether to show grid lines between cells',
+      table: {
+        type: { summary: 'boolean' },
+        defaultValue: { summary: 'false' },
+      },
+    },
+    headerVariant: {
+      control: 'select',
+      options: ['default', 'card'],
+      description: 'Formato do cabeçalho. <code>card</code>: bloco de 40px com fundo cinza-azulado, cantos arredondados e sem linha embaixo, como nas listas de Clientes e de Notas fiscais.',
+      table: {
+        type: { summary: "'default' | 'card'" },
+        defaultValue: { summary: 'default' },
+      },
+    },
+    hideRowLines: {
+      control: 'boolean',
+      description: 'Tira as linhas entre as linhas da tabela e a linha abaixo do cabeçalho, que ganha fundo cinza-azulado. Não combine com <code>showGridlines</code>.',
       table: {
         type: { summary: 'boolean' },
         defaultValue: { summary: 'false' },
@@ -719,3 +738,76 @@ export const CelulasDoSistemaDeVendas: Story = {
   },
 };
 
+
+const itensDaNota = [
+  { id: '1', descricao: 'Produto 000123', quantidade: 10, valorUnitario: 'R$ 49,90', total: 'R$ 499,00' },
+  { id: '2', descricao: 'Produto 000456', quantidade: 5, valorUnitario: 'R$ 89,90', total: 'R$ 449,50' },
+  { id: '3', descricao: 'Produto 000789', quantidade: 2, valorUnitario: 'R$ 148,70', total: 'R$ 297,40' },
+];
+
+const ItensDaNota = () => (
+  <DataTable value={itensDaNota} dataKey="id" size="small" hideRowLines tableStyle={{ minWidth: '44rem' }}>
+    <Column field="descricao" header="Descrição" />
+    <Column field="quantidade" header="Qtd." />
+    <Column field="valorUnitario" header="Valor unit." />
+    <Column field="total" header="Total" />
+  </DataTable>
+);
+
+export const SemLinhas: Story = {
+  name: 'Sem linhas entre os conteúdos',
+  render: () => <ItensDaNota />,
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'Com <code>hideRowLines</code>, a tabela fica sem as linhas entre os conteúdos e o cabeçalho se destaca pelo fundo, como em "Itens da nota" no detalhe da nota fiscal (Figma, 4.2 · Notas fiscais - Consultar detalhes).',
+      },
+      ...sourceDocs(source, ['itensDaNota', 'ItensDaNota'], '<ItensDaNota />'),
+    },
+  },
+};
+
+const clientes = [
+  { id: '1', nome: 'XV de Piracicaba S.A.F', cnpj: '48.845.115/0001-03', telefone: '(19) 98765-4321', cidade: 'Piracicaba / SP', ativo: true },
+  { id: '2', nome: 'Farmácia Santa Luzia Ltda', cnpj: '12.345.678/0001-90', telefone: '(19) 3422-5100', cidade: 'Rio Claro / SP', ativo: true },
+  { id: '3', nome: 'Clínica Vida & Saúde Ltda', cnpj: '07.654.321/0001-11', telefone: '(19) 3433-9090', cidade: 'Limeira / SP', ativo: false },
+];
+
+type Cliente = (typeof clientes)[number];
+
+const ListaDeClientes = () => (
+  <DataTable value={clientes} dataKey="id" headerVariant="card" tableStyle={{ minWidth: '50rem' }}>
+    <Column
+      header="Cliente"
+      body={(cliente: Cliente) => (
+        <div>
+          <div style={{ fontWeight: 600 }}>{cliente.nome}</div>
+          <small>CNPJ {cliente.cnpj}</small>
+        </div>
+      )}
+    />
+    <Column field="telefone" header="Telefone" />
+    <Column field="cidade" header="Cidade / UF" />
+    <Column
+      header="Status"
+      body={(cliente: Cliente) =>
+        cliente.ativo ? <Tag value="Ativo" severity="success" /> : <Tag value="Inativo" severity="secondary" variant="subtle" />
+      }
+    />
+  </DataTable>
+);
+
+export const CabecalhoCard: Story = {
+  name: 'Cabeçalho card',
+  render: () => <ListaDeClientes />,
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'Com <code>headerVariant="card"</code>, o cabeçalho vira um bloco de 40px com fundo <code>#F4F7FB</code>, cantos de 4px, sem linha embaixo e texto de 12px em <code>#5A707F</code>, como nas listas de Clientes e de Notas fiscais do Figma. As linhas da tabela não mudam; para tirá-las também, junte com <code>hideRowLines</code>.',
+      },
+      ...sourceDocs(source, ['clientes', 'Cliente', 'ListaDeClientes'], '<ListaDeClientes />'),
+    },
+  },
+};

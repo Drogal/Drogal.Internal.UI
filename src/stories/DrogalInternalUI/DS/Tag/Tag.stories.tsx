@@ -49,6 +49,21 @@ const meta = {
       description: 'Classe do ícone exibido antes do texto',
       table: { type: { summary: 'string' } },
     },
+    backgroundColor: {
+      control: 'color',
+      description: 'Cor de fundo própria. Vale por cima da severidade e da variante.',
+      table: { type: { summary: 'string' } },
+    },
+    textColor: {
+      control: 'color',
+      description: 'Cor do texto e do ícone. Vale por cima da severidade e da variante.',
+      table: { type: { summary: 'string' } },
+    },
+    className: {
+      control: 'text',
+      description: 'Classe extra, somada a <code>drg-tag</code>',
+      table: { type: { summary: 'string' } },
+    },
   },
 } satisfies Meta<typeof Tag>;
 
@@ -123,6 +138,67 @@ export const ExemplosDoSistemaDeVendas: Story = {
     docs: {
       description: {
         story: 'Os tags como aparecem nas telas do Sistema de Vendas: nota fiscal, cliente e envio de arquivo.',
+      },
+    },
+  },
+};
+
+export const CorPersonalizada: Story = {
+  args: {
+    value: 'Promoção',
+    backgroundColor: '#ede7f6',
+    textColor: '#5e35b1',
+  },
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'Para uma cor que não está nas severidades, use <code>backgroundColor</code> e <code>textColor</code>. Aceitam qualquer cor CSS e valem por cima da <code>severity</code> e da <code>variant</code>.',
+      },
+    },
+  },
+};
+
+export const CorComVariaveisDoTema: Story = {
+  args: { value: 'Tag' },
+  render: () => (
+    <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center' }}>
+      <Tag value="Promoção" backgroundColor="var(--purple-100)" textColor="var(--purple-700)" />
+      <Tag value="Genérico" backgroundColor="var(--teal-100)" textColor="var(--teal-700)" />
+      <Tag value="Controlado" backgroundColor="var(--pink-500)" textColor="#ffffff" icon="drg-icon drg-outlined-medication" />
+      <Tag value="Só o texto" severity="secondary" variant="subtle" textColor="var(--indigo-600)" />
+    </div>
+  ),
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'As variáveis de cor do tema (<code>var(--purple-100)</code>, <code>var(--teal-700)</code>...) também funcionam. Dá para trocar só uma das cores: no último, o fundo continua o da severidade e só o texto muda. O ícone acompanha o <code>textColor</code>.',
+      },
+    },
+  },
+};
+
+export const ComClassName: Story = {
+  args: { value: 'Tag' },
+  render: () => (
+    <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center' }}>
+      <style>{`
+        .p-tag.drg-tag.tag-destaque {
+          text-transform: uppercase;
+          letter-spacing: 0.04em;
+          border: 1px dashed currentColor;
+        }
+      `}</style>
+      <Tag value="Novo" severity="info" variant="subtle" className="tag-destaque" />
+      <Tag value="Promoção" backgroundColor="#ede7f6" textColor="#5e35b1" className="tag-destaque" />
+    </div>
+  ),
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'O <code>className</code> é somado a <code>drg-tag</code>. Use para ajustes além da cor (borda, caixa alta, espaçamento). No CSS, escreva o seletor como <code>.p-tag.drg-tag.sua-classe</code> para ganhar das regras do tema. Para cor, prefira <code>backgroundColor</code> e <code>textColor</code>, que não dependem de seletor.',
       },
     },
   },

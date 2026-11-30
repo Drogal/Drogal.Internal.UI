@@ -34,6 +34,8 @@ interface ExtendedProps
   >,
     FieldMessageProps {
   title: string;
+  /** Classe extra no título (o `label`), somada a `drg-label-input`. Ex.: mudar cor, tamanho ou peso. */
+  classNameTitle?: string;
   name?: string;
   options?: DropdownOption[] | LegacyGroupOption[];
   value?: DropdownValue | string | number;
@@ -63,6 +65,7 @@ const isOptionObject = (value: unknown): value is DropdownOption => {
  */
 export const Dropdown = ({
   title,
+  classNameTitle,
   name,
   options,
   value,
@@ -195,6 +198,7 @@ export const Dropdown = ({
   return (
     <InputFieldWrapper
       title={title}
+      classNameTitle={classNameTitle}
       name={name}
       required={rest.required}
       helpText={helpText}

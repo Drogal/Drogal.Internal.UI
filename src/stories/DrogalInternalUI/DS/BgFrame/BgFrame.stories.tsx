@@ -193,6 +193,26 @@ export const Card: Story = {
   },
 };
 
+export const CardComIconeESubtitulo: Story = {
+  name: 'Card com ícone e subtítulo',
+  args: {
+    title: 'Cliente',
+    subtitle: 'Confira os dados antes de finalizar a venda',
+    icon: EnumIcons.Outlined.person,
+    variant: 'card',
+    actions: <Button label="Trocar (F4)" size="small" />,
+    children: <ConteudoExemplo />,
+  },
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'Com <code>subtitle</code>, o ícone fica centralizado só com a linha do título, e o subtítulo vai embaixo, alinhado ao texto do título.',
+      },
+    },
+  },
+};
+
 export const CardSemAcao: Story = {
   args: {
     title: 'Título do card',

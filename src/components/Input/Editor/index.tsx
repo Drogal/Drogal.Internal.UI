@@ -5,6 +5,8 @@ import { useFieldMessage, type FieldMessageProps } from "../../Label/InputFieldW
 
 interface ExtendedProps extends EditorProps, FieldMessageProps {
   title: string;
+  /** Classe extra no título (o `label`), somada a `drg-label-input`. Ex.: mudar cor, tamanho ou peso. */
+  classNameTitle?: string;
 }
 
 /**
@@ -19,11 +21,12 @@ interface ExtendedProps extends EditorProps, FieldMessageProps {
  * Encapsula o componente `Editor` do PrimeReact,
  * mantendo total compatibilidade com suas props originais.
  */
-export const Editor = ({ helpText, error, ...props }: ExtendedProps) => {
+export const Editor = ({ helpText, error, classNameTitle, ...props }: ExtendedProps) => {
   const field = useFieldMessage({ helpText, error });
   return (
     <InputFieldWrapper
       title={props.title}
+      classNameTitle={classNameTitle}
       name={props.name}
       helpText={helpText}
       error={error}

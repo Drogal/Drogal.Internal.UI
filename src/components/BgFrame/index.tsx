@@ -53,13 +53,15 @@ export const BgFrame: React.FC<BgFrameProps> = ({
     >
       {(hasHeading || actions) && (
         <div className="drg-bg-frame__header">
-          {icon && hasHeading && (
-            <span className={`drg-bg-frame__icon `} aria-hidden="true">
-              <Icon name={icon} className={classNameIcon || ''} />
-            </span>
-          )}
           {hasHeading && (
-            <div className="drg-bg-frame__heading">
+            // Com ícone, o título vira uma grade: o ícone centraliza só na linha do título
+            // e o subtítulo fica embaixo, alinhado ao texto do título.
+            <div className={`drg-bg-frame__heading${icon ? ' drg-bg-frame__heading--with-icon' : ''}`}>
+              {icon && (
+                <span className="drg-bg-frame__icon" aria-hidden="true">
+                  <Icon name={icon} className={classNameIcon || ''} />
+                </span>
+              )}
               {title && (
                 <span className={`drg-bg-frame__title ${classNameTitle || ''}`}>{title}</span>
               )}

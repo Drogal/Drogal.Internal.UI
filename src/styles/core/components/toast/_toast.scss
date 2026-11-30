@@ -1,0 +1,67 @@
+// Toast do DS, conforme o "Venda/Toast" do Figma do Sistema de Vendas:
+// caixa de 500x56, raio de 8px, só o texto (13px, semibold) na cor do tipo,
+// sem ícone, sem botão de fechar, sem borda e sem sombra.
+// Vale só para o Toast da lib (classe drg-toast); o .p-toast do tema continua igual.
+.p-toast.drg-toast {
+  // O tema usa 0.9; opaco, o texto não se mistura com o que está atrás.
+  opacity: 1;
+  width: 500px;
+  max-width: calc(100vw - 40px);
+
+  .p-toast-message {
+    margin: 0 0 0.5rem;
+    border: none;
+    border-radius: 8px;
+    box-shadow: none;
+
+    .p-toast-message-content {
+      align-items: center;
+      padding: 1.25rem;
+    }
+
+    .p-toast-message-icon,
+    .p-toast-icon-close {
+      display: none;
+    }
+
+    .p-toast-message-text {
+      margin: 0;
+      font-size: 0.8125rem;
+      line-height: 1rem;
+    }
+
+    .p-toast-summary,
+    .p-toast-detail {
+      display: block;
+    }
+
+    .p-toast-summary {
+      font-weight: 600;
+    }
+
+    .p-toast-detail {
+      margin: 0.25rem 0 0;
+    }
+
+    // Cores do Figma (Sucesso, Erro e Info). O aviso segue o Tag "subtle".
+    &.p-toast-message-success {
+      background: #e3f3ea;
+      color: #186c45;
+    }
+
+    &.p-toast-message-error {
+      background: #fef3f2;
+      color: #b42318;
+    }
+
+    &.p-toast-message-info {
+      background: #e6f5ff;
+      color: #006098;
+    }
+
+    &.p-toast-message-warn {
+      background: #fff3e6;
+      color: #a85a0e;
+    }
+  }
+}

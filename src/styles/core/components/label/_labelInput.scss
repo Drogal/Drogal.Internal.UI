@@ -2,7 +2,9 @@
   font-family: var(--font-family);
   font-feature-settings: var(--font-feature-settings, normal);
   font-size: $inputPlaceholderSize;
-  color: $inputTextColor;
+  // Cor aqui, e não com o utilitário text-bluegray-500 (que tem !important),
+  // para a classe passada em classNameTitle conseguir trocar a cor.
+  color: var(--bluegray-500);
   font-weight: 500;
 }
 
