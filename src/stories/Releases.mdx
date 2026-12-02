@@ -17,6 +17,34 @@ O que mudou em cada versão, da mais nova para a mais antiga. A cada versão pub
 
 ---
 
+## 0.0.42 (02/12/2026)
+
+Mudanças no Tag e no Button. As variantes do Tag que já existiam continuam iguais.
+
+### Tag: variantes `strong` e `soft`
+
+Duas variantes novas com as cores do "Venda/Badge" do Figma do Balcão. O Figma usa cores que não estão na lib, então cada uma foi trocada pela cor mais próxima da paleta (`green-drg`, `red-drg`, `yellow`, `primary`...).
+
+- `strong`: fundo forte e texto branco, como o `solid` (ex.: "Autorizada", "Cancelada", "PJ").
+- `soft`: fundo claro e texto escuro, como o `subtle` (ex.: "Aguardando pagamento", "PBM", "Inativo").
+
+```tsx
+<Tag value="Autorizada" severity="success" variant="strong" />
+<Tag value="Aguardando pagamento" severity="warning" variant="soft" />
+```
+
+O `solid` e o `subtle` não mudaram, então os tags que já estão nas telas ficam com as mesmas cores. O `backgroundColor` e o `textColor` também valem por cima das variantes novas.
+
+### Button: ícone centralizado
+
+O `.p-button-icon` passou a ser `display: flex`, com o conteúdo centralizado. Com os ícones `drg-icon`, o ícone ficava com 18,5px de altura em vez de 16px e um pouco acima do meio do botão. Agora fica com 16px, no centro, alinhado com o texto. Vale para todo botão com ícone (`icon`), com ou sem `label`.
+
+### Stories
+
+Tag: stories "Variantes do Balcão (strong e soft)" e "Exemplos do Balcão".
+
+---
+
 ## 0.0.41 (30/11/2026)
 
 Todas as props novas são opcionais e têm o comportamento de antes como padrão, então quem só atualizar a versão não vê nada mudar na tela. O único ponto de atenção está em "Labels dos inputs", no fim desta seção.

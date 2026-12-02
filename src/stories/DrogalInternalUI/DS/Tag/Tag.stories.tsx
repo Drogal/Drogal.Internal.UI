@@ -32,10 +32,10 @@ const meta = {
     },
     variant: {
       control: 'select',
-      options: ['solid', 'subtle'],
-      description: 'Variante visual',
+      options: ['solid', 'subtle', 'strong', 'soft'],
+      description: 'Variante visual. <code>strong</code> e <code>soft</code> seguem o "Venda/Badge" do Figma do Balcão, com as cores da paleta da lib.',
       table: {
-        type: { summary: "'solid' | 'subtle'" },
+        type: { summary: "'solid' | 'subtle' | 'strong' | 'soft'" },
         defaultValue: { summary: 'solid' },
       },
     },
@@ -199,6 +199,56 @@ export const ComClassName: Story = {
       description: {
         story:
           'O <code>className</code> é somado a <code>drg-tag</code>. Use para ajustes além da cor (borda, caixa alta, espaçamento). No CSS, escreva o seletor como <code>.p-tag.drg-tag.sua-classe</code> para ganhar das regras do tema. Para cor, prefira <code>backgroundColor</code> e <code>textColor</code>, que não dependem de seletor.',
+      },
+    },
+  },
+};
+
+export const VariantesDoBalcao: Story = {
+  name: 'Variantes do Balcão (strong e soft)',
+  args: { value: 'Tag' },
+  render: () => (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
+      {(['strong', 'soft'] as const).map((variant) => (
+        <div key={variant} style={{ display: 'flex', gap: '0.5rem', alignItems: 'center' }}>
+          <Tag value="Padrão" variant={variant} />
+          {severities.map((severity) => (
+            <Tag key={severity} value={severity} severity={severity} variant={variant} />
+          ))}
+        </div>
+      ))}
+    </div>
+  ),
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'As cores do "Venda/Badge" do Figma do Balcão, trocadas pela cor mais próxima da paleta da lib. Na linha de cima, <code>strong</code> (fundo forte, texto branco); na de baixo, <code>soft</code> (fundo claro, texto escuro).',
+      },
+    },
+  },
+};
+
+export const ExemplosDoBalcao: Story = {
+  name: 'Exemplos do Balcão',
+  args: { value: 'Tag' },
+  render: () => (
+    <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center', flexWrap: 'wrap' }}>
+      <Tag value="Autorizada" severity="success" variant="strong" />
+      <Tag value="Cancelada" severity="danger" variant="strong" />
+      <Tag value="PJ" severity="secondary" variant="strong" />
+      <Tag value="Autorizada" severity="success" variant="soft" />
+      <Tag value="Aguardando pagamento" severity="warning" variant="soft" />
+      <Tag value="PBM" severity="info" variant="soft" />
+      <Tag value="Rejeitada" severity="danger" variant="soft" />
+      <Tag value="Inativo" severity="secondary" variant="soft" />
+    </div>
+  ),
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'Os tags como aparecem nas telas do Figma do Balcão: nota autorizada e cancelada, cliente PJ, pagamento pendente, convênio PBM e cliente inativo.',
       },
     },
   },

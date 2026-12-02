@@ -52,3 +52,62 @@
     color: $shade700;
   }
 }
+
+// Variantes "strong" e "soft": as cores do "Venda/Badge" do Figma do Balcão,
+// trocadas pela cor mais próxima da paleta da lib.
+// strong: fundo forte e texto branco (Sucesso "Autorizada", "Cancelada", "PJ").
+.p-tag.drg-tag--strong {
+  background-color: var(--primary-500);
+  color: #ffffff;
+
+  &.p-tag-success {
+    background-color: var(--green-drg-600); // Figma #5CAF87
+  }
+
+  &.p-tag-info {
+    background-color: var(--primary-600);
+  }
+
+  &.p-tag-warning {
+    background-color: var(--yellow-700);
+  }
+
+  &.p-tag-danger {
+    background-color: var(--red-drg-500); // Figma #FF6D95
+  }
+
+  &.p-tag-secondary {
+    background-color: var(--surface-600); // Figma #596E8C
+  }
+}
+
+// soft: fundo claro e texto escuro na mesma cor (Aviso, Info, Erro, Neutro e Sucesso claro).
+.p-tag.drg-tag--soft {
+  background-color: var(--primary-50);
+  color: var(--primary-700);
+
+  &.p-tag-success {
+    background-color: var(--green-drg-100); // Figma #E3F3EA
+    color: var(--green-drg-800); // Figma #186C45
+  }
+
+  &.p-tag-info {
+    background-color: var(--primary-50); // Figma #E6F5FF
+    color: var(--primary-700); // Figma #006098
+  }
+
+  &.p-tag-warning {
+    background-color: var(--yellow-100); // Figma #FFF5DA
+    color: var(--yellow-800); // Figma #876116
+  }
+
+  &.p-tag-danger {
+    background-color: var(--red-50); // Figma #FEF3F2
+    color: var(--red-600); // Figma #B42318
+  }
+
+  &.p-tag-secondary {
+    background-color: var(--blue-50); // Figma #F4F7FB
+    color: var(--bluegray-500); // Figma #5A707F
+  }
+}

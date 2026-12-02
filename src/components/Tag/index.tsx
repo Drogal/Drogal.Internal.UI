@@ -1,12 +1,15 @@
 import { Tag as PureTag } from "primereact/tag";
 import type { TagProps as PureTagProps } from "../../types/local__primereact/tag/tag";
 
-export type TagVariant = "solid" | "subtle";
+export type TagVariant = "solid" | "subtle" | "strong" | "soft";
 
 export interface TagProps extends PureTagProps {
   /**
    * `solid`: fundo na cor da severidade e texto branco (ex.: "Autorizada").
    * `subtle`: fundo claro e texto na cor da severidade (ex.: "Enviado", "Erro").
+   * `strong`: como o `solid`, com as cores do "Venda/Badge" do Figma do Balcão (ex.: "Autorizada", "Cancelada", "PJ").
+   * `soft`: como o `subtle`, com as cores do "Venda/Badge" do Figma do Balcão (ex.: "Aguardando pagamento", "PBM", "Inativo").
+   * O `strong` e o `soft` usam as cores da paleta da lib (`var(--green-drg-600)`, `var(--yellow-100)`...).
    * @default 'solid'
    */
   variant?: TagVariant;
@@ -29,12 +32,12 @@ export interface TagProps extends PureTagProps {
  * fiscal ou de um cliente, em tabelas, cabeçalhos e listas.
  *
  * Encapsula o componente `Tag` do PrimeReact, mantendo compatibilidade
- * com suas props originais, e acrescenta a variante `subtle`.
+ * com suas props originais, e acrescenta as variantes `subtle`, `strong` e `soft`.
  *
  * Para uma cor fora das severidades, use `backgroundColor` e `textColor`.
  */
 export const Tag = ({ variant = "solid", backgroundColor, textColor, className, style, ...props }: TagProps) => {
-  const classes = ["drg-tag", variant === "subtle" ? "drg-tag--subtle" : "", className]
+  const classes = ["drg-tag", variant !== "solid" ? `drg-tag--${variant}` : "", className]
     .filter(Boolean)
     .join(" ");
 
