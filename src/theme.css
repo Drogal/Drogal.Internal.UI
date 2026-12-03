@@ -23334,6 +23334,14 @@
   opacity: 0.6;
 }
 
+.p-calendar.drg-calendar--background .p-inputtext {
+  background-color: var(--drg-calendar-bg);
+}
+
+.p-calendar.drg-calendar--background:not(.p-invalid) .p-inputtext:not(:focus):not(.p-invalid) {
+  border-color: var(--drg-calendar-bg);
+}
+
 .drg-status-indicator {
   display: inline-flex;
   align-items: center;
@@ -31102,6 +31110,12 @@
     box-shadow: inset 0 -2px 0 0 #1F95E3;
   }
 }
+:where([class*=drg-outlined-], [class*=drg-rounded-]) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
 .drg-icon {
   display: flex;
   font-weight: normal;

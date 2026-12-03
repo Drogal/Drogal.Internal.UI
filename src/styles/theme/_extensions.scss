@@ -197,6 +197,15 @@
     }
 }
 
+// Ícone usado sem a classe drg-icon (ex.: icon="drg-outlined-lucide_check").
+// Centraliza o desenho e tira a sobra de altura da linha de texto, que deixava o ícone acima do meio.
+// O :where deixa a regra com peso zero: o .drg-icon e as regras dos componentes continuam valendo por cima.
+:where([class*="drg-outlined-"], [class*="drg-rounded-"]) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
 .drg-icon {
     display: flex;
     font-weight: normal;

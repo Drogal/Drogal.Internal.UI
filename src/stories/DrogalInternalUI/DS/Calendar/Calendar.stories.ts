@@ -16,6 +16,21 @@ const meta = {
       description: 'Classe extra no título, somada a <code>drg-label-input</code>. Aceita classes do projeto ou utilitários do PrimeFlex (ex.: <code>text-primary font-bold</code>).',
       table: { type: { summary: 'string' } },
     },
+    backgroundColor: {
+      control: 'color',
+      description: 'Cor de fundo do campo (ex.: <code>#F4F7FB</code> ou <code>var(--blue-50)</code>). A borda fica da mesma cor e só aparece no foco e no erro, como nos filtros do Figma do Balcão.',
+      table: { type: { summary: 'string' } },
+    },
+    className: {
+      control: 'text',
+      description: 'Classe extra na caixa do Calendar (<code>p-calendar</code>), somada às da lib. Para estilizar o campo pelo CSS do projeto, use o seletor <code>.p-calendar.sua-classe .p-inputtext</code>.',
+      table: { type: { summary: 'string' } },
+    },
+    inputClassName: {
+      control: 'text',
+      description: 'Classe extra direto no campo (o <code>input</code>). Aceita classes do projeto ou utilitários do PrimeFlex (ex.: <code>font-semibold text-bluegray-700</code>).',
+      table: { type: { summary: 'string' } },
+    },
     value: {
       control: 'date',
       description: 'Value of the component',
@@ -506,6 +521,60 @@ export const Disabled: Story = {
           '<Calendar disabled variant="filled" showIcon />\n' +
           '```\n\n' +
           '> Usar `disabled` sem `variant="filled"` resulta em estado visual inconsistente.',
+      },
+    },
+  },
+};
+
+export const ComCorDeFundo: Story = {
+  name: 'Com cor de fundo',
+  args: {
+    title: 'Data início',
+    placeholder: 'dd/mm/aaaa',
+    dateFormat: 'dd/mm/yy',
+    showIcon: true,
+    backgroundColor: '#F4F7FB',
+  },
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'Campo de data com fundo, como nos filtros de Notas fiscais no Figma do Balcão. A borda fica da cor do fundo e só aparece no foco e no erro.\n\n' +
+          '```tsx\n' +
+          '<Calendar title="Data início" showIcon dateFormat="dd/mm/yy" backgroundColor="#F4F7FB" />\n' +
+          '```',
+      },
+    },
+  },
+};
+
+export const ComClassName: Story = {
+  name: 'Com className',
+  args: {
+    title: 'Data fim',
+    dateFormat: 'dd/mm/yy',
+    showIcon: true,
+    value: new Date(2026, 9, 6),
+    backgroundColor: '#F4F7FB',
+    className: 'w-20rem',
+    inputClassName: 'font-semibold text-bluegray-700',
+  },
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'O <code>className</code> vai na caixa do Calendar e o <code>inputClassName</code> vai direto no campo. Os dois somam com o <code>backgroundColor</code>. Aqui a caixa tem 20rem de largura e o texto do campo fica em semibold.\n\n' +
+          '```tsx\n' +
+          '<Calendar\n' +
+          '  title="Data fim"\n' +
+          '  showIcon\n' +
+          '  dateFormat="dd/mm/yy"\n' +
+          '  backgroundColor="#F4F7FB"\n' +
+          '  className="w-20rem"\n' +
+          '  inputClassName="font-semibold text-bluegray-700"\n' +
+          '/>\n' +
+          '```\n\n' +
+          'Para uma classe do projeto, escreva o seletor como <code>.p-calendar.sua-classe .p-inputtext</code> para ganhar das regras do tema.',
       },
     },
   },
