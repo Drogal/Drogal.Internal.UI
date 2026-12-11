@@ -11,6 +11,16 @@ const meta = {
   },
   tags: ['autodocs'],
   argTypes: {
+    helpText: {
+      control: 'text',
+      description: 'Texto de ajuda exibido abaixo do campo',
+      table: { type: { summary: 'string' } },
+    },
+    error: {
+      control: 'text',
+      description: 'Mensagem de erro abaixo do campo. Marca o campo como inválido e tem prioridade sobre `helpText`.',
+      table: { type: { summary: 'string' } },
+    },
     value: {
       control: 'text',
       description: 'Value of the component',
@@ -120,6 +130,13 @@ const meta = {
     title: {
       control: 'text',
       description: 'Label text for the input (custom prop)',
+      table: {
+        type: { summary: 'string' },
+      },
+    },
+    classNameTitle: {
+      control: 'text',
+      description: 'Classe extra no título (o <code>label</code>), somada a <code>drg-label-input</code>. Aceita classes do projeto ou utilitários do PrimeFlex (ex.: <code>text-primary font-bold</code>).',
       table: {
         type: { summary: 'string' },
       },
@@ -313,5 +330,60 @@ export const FullExample: Story = {
     required: true,
     maxLength: 50,
     autoComplete: 'name',
+  },
+};
+
+export const ComAjuda: Story = {
+  args: {
+    title: 'CNPJ',
+    name: 'cnpj',
+    required: true,
+    placeholder: '12.345.678/0001-90',
+    helpText: 'Somente números; a máscara é aplicada automaticamente.',
+  },
+};
+
+export const ComErro: Story = {
+  args: {
+    title: 'CNPJ',
+    name: 'cnpj',
+    required: true,
+    defaultValue: '12.345.678/0001-90',
+    error: 'CNPJ inválido. Confira os dígitos.',
+  },
+};
+
+export const TituloComClassName: Story = {
+  name: 'Título com className',
+  args: {
+    title: 'Nome do cliente',
+    name: 'nomeCliente',
+    placeholder: 'Digite o nome',
+    classNameTitle: 'text-primary font-bold',
+  },
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'O <code>classNameTitle</code> vai só no título. Aqui, utilitários do PrimeFlex deixam o título azul e em negrito; uma classe do projeto também funciona.',
+      },
+    },
+  },
+};
+
+export const TituloMenorEmCaixaAlta: Story = {
+  name: 'Título menor, em caixa alta',
+  args: {
+    title: 'CNPJ',
+    name: 'cnpjTitulo',
+    placeholder: '12.345.678/0001-90',
+    classNameTitle: 'text-xs uppercase text-500',
+  },
+  parameters: {
+    docs: {
+      description: {
+        story: 'Tamanho, caixa e cor do título trocados só pela classe, sem mexer no campo.',
+      },
+    },
   },
 };

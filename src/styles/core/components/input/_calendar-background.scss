@@ -1,0 +1,10 @@
+// Calendar com `backgroundColor`: o campo ganha a cor de fundo e a borda fica da mesma cor,
+// como nos filtros das telas do Figma do Balcão (ex.: Data início e Data fim em Notas fiscais).
+// A borda volta a aparecer no foco e no erro.
+.p-calendar.drg-calendar--background .p-inputtext {
+  background-color: var(--drg-calendar-bg);
+}
+
+.p-calendar.drg-calendar--background:not(.p-invalid) .p-inputtext:not(:focus):not(.p-invalid) {
+  border-color: var(--drg-calendar-bg);
+}

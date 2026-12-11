@@ -11,6 +11,11 @@ const meta = {
   },
   tags: ['autodocs'],
   argTypes: {
+    classNameTitle: {
+      control: 'text',
+      description: 'Classe extra no título, somada a <code>drg-label-input</code>. Aceita classes do projeto ou utilitários do PrimeFlex (ex.: <code>text-primary font-bold</code>).',
+      table: { type: { summary: 'string' } },
+    },
     value: {
       control: 'text',
       description: 'Value of the component',

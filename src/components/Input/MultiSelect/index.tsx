@@ -1,10 +1,13 @@
 import { MultiSelect as PureMultiSelect } from "primereact/multiselect";
 import type { MultiSelectProps } from "../../../types/local__primereact/multiselect/multiselect";
-import LabelInput from "../../Label/LabelInput";
+import InputFieldWrapper from "../../Label/InputFieldWrapper";
+import { useFieldMessage, type FieldMessageProps } from "../../Label/InputFieldWrapper/useFieldMessage";
 
 
-interface ExtendedProps extends MultiSelectProps {
+interface ExtendedProps extends MultiSelectProps, FieldMessageProps {
   title: string;
+  /** Classe extra no título (o `label`), somada a `drg-label-input`. Ex.: mudar cor, tamanho ou peso. */
+  classNameTitle?: string;
 }
 
 /**
@@ -22,12 +25,23 @@ interface ExtendedProps extends MultiSelectProps {
  * Encapsula o componente `MultiSelect` do PrimeReact,
  * mantendo total compatibilidade com suas props originais.
  */
-export const MultiSelect = (props: ExtendedProps) => {
+export const MultiSelect = ({ helpText, error, classNameTitle, ...props }: ExtendedProps) => {
+  const field = useFieldMessage({ helpText, error, invalid: props.invalid, describedBy: props["aria-describedby"] });
   const { disabled } = props;
   return (
-    <div className="drg-input-spacing">
-      <LabelInput title={props.title} name={props.name} />
-      <PureMultiSelect {...props} disabled={disabled} variant={disabled ? 'filled' : props.variant} />
-    </div>
+    <InputFieldWrapper
+      title={props.title}
+      classNameTitle={classNameTitle}
+      name={props.name}
+      required={props.required}
+      helpText={helpText}
+      error={error}
+      messageId={field.messageId}
+    >
+      <PureMultiSelect {...props} disabled={disabled} variant={disabled ? 'filled' : props.variant}
+        invalid={field.invalid}
+        aria-describedby={field.describedBy}
+      />
+    </InputFieldWrapper>
   );
 };

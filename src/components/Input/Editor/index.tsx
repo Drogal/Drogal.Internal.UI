@@ -1,9 +1,12 @@
 import { Editor as PureEditor } from "primereact/editor";
 import type { EditorProps } from "../../../types/local__primereact/editor/editor";
-import LabelInput from "../../Label/LabelInput";
+import InputFieldWrapper from "../../Label/InputFieldWrapper";
+import { useFieldMessage, type FieldMessageProps } from "../../Label/InputFieldWrapper/useFieldMessage";
 
-interface ExtendedProps extends EditorProps {
+interface ExtendedProps extends EditorProps, FieldMessageProps {
   title: string;
+  /** Classe extra no título (o `label`), somada a `drg-label-input`. Ex.: mudar cor, tamanho ou peso. */
+  classNameTitle?: string;
 }
 
 /**
@@ -18,11 +21,18 @@ interface ExtendedProps extends EditorProps {
  * Encapsula o componente `Editor` do PrimeReact,
  * mantendo total compatibilidade com suas props originais.
  */
-export const Editor = (props: ExtendedProps) => {
+export const Editor = ({ helpText, error, classNameTitle, ...props }: ExtendedProps) => {
+  const field = useFieldMessage({ helpText, error });
   return (
-    <div className="drg-input-spacing">
-      <LabelInput title={props.title} name={props.name} />
+    <InputFieldWrapper
+      title={props.title}
+      classNameTitle={classNameTitle}
+      name={props.name}
+      helpText={helpText}
+      error={error}
+      messageId={field.messageId}
+    >
       <PureEditor {...props} />
-    </div>
+    </InputFieldWrapper>
   )
 };

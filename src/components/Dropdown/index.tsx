@@ -6,7 +6,8 @@ import Select, {
   type Props as ReactSelectProps,
   type SingleValue,
 } from "react-select";
-import LabelInput from "../Label/LabelInput";
+import InputFieldWrapper from "../Label/InputFieldWrapper";
+import { useFieldMessage, type FieldMessageProps } from "../Label/InputFieldWrapper/useFieldMessage";
 
 type DropdownOption = Record<string, unknown>;
 
@@ -30,8 +31,11 @@ interface ExtendedProps
   extends Omit<
     ReactSelectProps<DropdownOption, boolean, GroupBase<DropdownOption>>,
     "onChange" | "options" | "value" | "isSearchable" | "isClearable"
-  > {
+  >,
+    FieldMessageProps {
   title: string;
+  /** Classe extra no título (o `label`), somada a `drg-label-input`. Ex.: mudar cor, tamanho ou peso. */
+  classNameTitle?: string;
   name?: string;
   options?: DropdownOption[] | LegacyGroupOption[];
   value?: DropdownValue | string | number;
@@ -61,6 +65,7 @@ const isOptionObject = (value: unknown): value is DropdownOption => {
  */
 export const Dropdown = ({
   title,
+  classNameTitle,
   name,
   options,
   value,
@@ -72,8 +77,11 @@ export const Dropdown = ({
   isClearable,
   onChange,
   isMulti,
+  helpText,
+  error,
   ...rest
 }: ExtendedProps) => {
+  const field = useFieldMessage({ helpText, error, invalid: rest["aria-invalid"] === true || rest["aria-invalid"] === "true" });
   const getOptionLabel = (option: DropdownOption): string => {
     if (optionLabel && typeof option[optionLabel] === "string") {
       return option[optionLabel] as string;
@@ -188,8 +196,15 @@ export const Dropdown = ({
   };
 
   return (
-    <div className="drg-input-spacing">
-      <LabelInput title={title} name={name} />
+    <InputFieldWrapper
+      title={title}
+      classNameTitle={classNameTitle}
+      name={name}
+      required={rest.required}
+      helpText={helpText}
+      error={error}
+      messageId={field.messageId}
+    >
       <Select
         {...rest}
         classNamePrefix={'r-dropdown' + (rest.classNamePrefix ? ` ${rest.classNamePrefix}` : '')}
@@ -202,7 +217,9 @@ export const Dropdown = ({
         isSearchable={isSearchable ?? filter ?? true}
         isClearable={isClearable ?? showClear ?? false}
         onChange={handleChange}
+        aria-invalid={field.invalid || undefined}
+        aria-errormessage={error ? field.messageId : rest["aria-errormessage"]}
       />
-    </div>
+    </InputFieldWrapper>
   );
 };

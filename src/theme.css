@@ -22467,6 +22467,23 @@
   flex-shrink: 0;
 }
 
+/* Conteúdo à direita (prop end), antes do menu do usuário: status, filial etc. */
+.drg-header-end {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  height: 80px;
+  flex-shrink: 0;
+  color: var(--primary-color-text);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+@media (max-width: 767px) {
+  .drg-header-end {
+    gap: 1rem;
+  }
+}
+
 /* ── Logo ─────────────────────────────────────────────────────────────────── */
 .drg-logo {
   display: flex;
@@ -22594,9 +22611,40 @@
 }
 .drg-bg-frame__header {
   display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1.2rem;
+}
+.drg-bg-frame__heading {
+  display: flex;
   flex-direction: column;
   gap: 0.65rem;
-  margin-bottom: 1.2rem;
+  flex: 1;
+  min-width: 0;
+}
+.drg-bg-frame__heading--with-icon {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: 0.5rem;
+  align-items: center;
+}
+.drg-bg-frame__heading--with-icon .drg-bg-frame__title,
+.drg-bg-frame__heading--with-icon .drg-bg-frame__subtitle {
+  grid-column: 2;
+}
+.drg-bg-frame__icon {
+  display: inline-flex;
+  flex-shrink: 0;
+}
+.drg-bg-frame__icon .drg-icon {
+  font-size: 1.25rem;
+}
+.drg-bg-frame__actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-shrink: 0;
+  margin-left: auto;
 }
 .drg-bg-frame__title {
   font-family: var();
@@ -22623,6 +22671,31 @@
 .drg-bg-frame--outlined {
   background-color: transparent;
   border: 1px solid #e1e1e1;
+}
+.drg-bg-frame--card {
+  background-color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  padding: 1.25rem 1.5rem;
+  box-shadow: 0 3px 5px rgba(0, 0, 0, 0.02), 0 0 2px rgba(0, 0, 0, 0.05), 0 1px 4px rgba(0, 0, 0, 0.08);
+}
+.drg-bg-frame--card .drg-bg-frame__header {
+  margin-bottom: 1rem;
+}
+.drg-bg-frame--card .drg-bg-frame__heading {
+  row-gap: 0.25rem;
+}
+.drg-bg-frame--card .drg-bg-frame__icon,
+.drg-bg-frame--card .drg-bg-frame__title {
+  color: var(--gray-900);
+}
+.drg-bg-frame--card .drg-bg-frame__title {
+  font-weight: 600;
+  line-height: 1.4;
+}
+.drg-bg-frame--card .drg-bg-frame__subtitle {
+  color: #898989;
+  line-height: 1.4;
 }
 
 /* ── SideMenu ───────────────────────────────────────────────────────────────── */
@@ -22783,6 +22856,50 @@
   }
 }
 
+/* ── Variante compacta (Sidebar do Sistema de Vendas) ──────────────────────────── */
+/* Só no desktop: coluna de 6rem, ícone acima do rótulo, item de 72px e o ativo com barra azul à esquerda. */
+@media (min-width: 768px) {
+  .drg-side-menu--compact {
+    --drg-side-menu-width: 6rem;
+  }
+  .drg-side-menu--compact .drg-side-menu__link {
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.25rem;
+    min-height: 4.5rem;
+    padding: 0.75rem 0.25rem;
+    border-radius: 0;
+    font-size: 0.75rem;
+    line-height: 1rem;
+    text-align: center;
+  }
+  .drg-side-menu--compact .drg-side-menu__link .drg-icon {
+    font-size: 1.5rem;
+  }
+  .drg-side-menu--compact .drg-side-menu__link:hover, .drg-side-menu--compact .drg-side-menu__link:focus-visible {
+    background: #f5f5f5;
+    color: var(--surface-700);
+  }
+  .drg-side-menu--compact .drg-side-menu__link--active, .drg-side-menu--compact .drg-side-menu__link--active:hover, .drg-side-menu--compact .drg-side-menu__link--active:focus-visible {
+    background: #edf0fa;
+    color: #1F95E3;
+    box-shadow: inset 3px 0 0 #1F95E3;
+  }
+  .drg-side-menu--compact .drg-side-menu__label {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .drg-side-menu--compact .drg-side-menu__group-title {
+    justify-content: center;
+    padding: 0.5rem 0.25rem 0.25rem;
+    font-size: 0.75rem;
+    text-align: center;
+  }
+  .drg-side-menu--compact .drg-side-menu__header,
+  .drg-side-menu--compact .drg-side-menu__footer {
+    justify-content: center;
+  }
+}
 /* ── Gaveta no celular ──────────────────────────────────────────────────────── */
 /* Com `onMobileClose`, abaixo de 768px o menu sai da página e só aparece aberto, como gaveta à esquerda, por cima do
    cabeçalho (z-index 999) e de um fundo escurecido. */
@@ -22845,6 +22962,994 @@
     animation: none;
   }
 }
+.p-tag.drg-tag {
+  padding: 0.25rem 0.625rem;
+  line-height: 1rem;
+  border-radius: 4px;
+}
+.p-tag.drg-tag .p-tag-value {
+  line-height: 1rem;
+}
+.p-tag.drg-tag.p-tag-rounded {
+  border-radius: 10rem;
+}
+.p-tag.drg-tag.p-tag-secondary {
+  background-color: #6c6c6c;
+  color: #ffffff;
+}
+
+.p-tag.drg-tag--subtle {
+  background-color: #edf0fa;
+  color: #1F95E3;
+}
+.p-tag.drg-tag--subtle.p-tag-success {
+  background-color: #f1f6e5;
+  color: #5b7419;
+}
+.p-tag.drg-tag--subtle.p-tag-info {
+  background-color: #e8f5fa;
+  color: #1f6f8b;
+}
+.p-tag.drg-tag--subtle.p-tag-warning {
+  background-color: #fff3e6;
+  color: #a85a0e;
+}
+.p-tag.drg-tag--subtle.p-tag-danger {
+  background-color: #fcf2f4;
+  color: #a83a54;
+}
+.p-tag.drg-tag--subtle.p-tag-secondary {
+  background-color: #f5f5f5;
+  color: #6c6c6c;
+}
+
+.p-tag.drg-tag--strong {
+  background-color: var(--primary-500);
+  color: #ffffff;
+}
+.p-tag.drg-tag--strong.p-tag-success {
+  background-color: var(--green-drg-600);
+}
+.p-tag.drg-tag--strong.p-tag-info {
+  background-color: var(--primary-600);
+}
+.p-tag.drg-tag--strong.p-tag-warning {
+  background-color: var(--yellow-700);
+}
+.p-tag.drg-tag--strong.p-tag-danger {
+  background-color: var(--red-drg-500);
+}
+.p-tag.drg-tag--strong.p-tag-secondary {
+  background-color: var(--surface-600);
+}
+
+.p-tag.drg-tag--soft {
+  background-color: var(--primary-50);
+  color: var(--primary-700);
+}
+.p-tag.drg-tag--soft.p-tag-success {
+  background-color: var(--green-drg-100);
+  color: var(--green-drg-800);
+}
+.p-tag.drg-tag--soft.p-tag-info {
+  background-color: var(--primary-50);
+  color: var(--primary-700);
+}
+.p-tag.drg-tag--soft.p-tag-warning {
+  background-color: var(--yellow-100);
+  color: var(--yellow-800);
+}
+.p-tag.drg-tag--soft.p-tag-danger {
+  background-color: var(--red-50);
+  color: var(--red-600);
+}
+.p-tag.drg-tag--soft.p-tag-secondary {
+  background-color: var(--blue-50);
+  color: var(--bluegray-500);
+}
+
+.p-toast.drg-toast {
+  opacity: 1;
+  width: 500px;
+  max-width: calc(100vw - 40px);
+}
+.p-toast.drg-toast .p-toast-message {
+  margin: 0 0 0.5rem;
+  border: none;
+  border-radius: 8px;
+  box-shadow: none;
+}
+.p-toast.drg-toast .p-toast-message .p-toast-message-content {
+  align-items: center;
+  padding: 1.25rem;
+}
+.p-toast.drg-toast .p-toast-message .p-toast-message-icon,
+.p-toast.drg-toast .p-toast-message .p-toast-icon-close {
+  display: none;
+}
+.p-toast.drg-toast .p-toast-message .p-toast-message-text {
+  margin: 0;
+  font-size: 0.8125rem;
+  line-height: 1rem;
+}
+.p-toast.drg-toast .p-toast-message .p-toast-summary,
+.p-toast.drg-toast .p-toast-message .p-toast-detail {
+  display: block;
+}
+.p-toast.drg-toast .p-toast-message .p-toast-summary {
+  font-weight: 600;
+}
+.p-toast.drg-toast .p-toast-message .p-toast-detail {
+  margin: 0.25rem 0 0;
+}
+.p-toast.drg-toast .p-toast-message.p-toast-message-success {
+  background: #e3f3ea;
+  color: #186c45;
+}
+.p-toast.drg-toast .p-toast-message.p-toast-message-error {
+  background: #fef3f2;
+  color: #b42318;
+}
+.p-toast.drg-toast .p-toast-message.p-toast-message-info {
+  background: #e6f5ff;
+  color: #006098;
+}
+.p-toast.drg-toast .p-toast-message.p-toast-message-warn {
+  background: #fff3e6;
+  color: #a85a0e;
+}
+
+.p-datatable.drg-datatable--no-row-lines .p-datatable-thead > tr > th {
+  border-width: 0;
+  background: #f4f7fb;
+}
+.p-datatable.drg-datatable--no-row-lines .p-datatable-tbody > tr > td {
+  border-width: 0;
+}
+
+.p-datatable.drg-datatable--header-card .p-datatable-thead > tr > th {
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+  border-width: 0;
+  background: #f4f7fb;
+  color: #5a707f;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1rem;
+}
+.p-datatable.drg-datatable--header-card .p-datatable-thead > tr > th:first-child {
+  border-top-left-radius: 4px;
+  border-bottom-left-radius: 4px;
+}
+.p-datatable.drg-datatable--header-card .p-datatable-thead > tr > th:last-child {
+  border-top-right-radius: 4px;
+  border-bottom-right-radius: 4px;
+}
+
+.p-progressbar.drg-progressbar--medium .p-progressbar-value, .p-progressbar.drg-progressbar--small .p-progressbar-value {
+  border-radius: inherit;
+}
+.p-progressbar.drg-progressbar--medium {
+  height: 6px;
+  border-radius: 3px;
+}
+.p-progressbar.drg-progressbar--small {
+  height: 4px;
+  border-radius: 2px;
+}
+
+.p-menu.drg-menu .p-menuitem-link {
+  padding: 0.625rem 1rem;
+  gap: 0.625rem;
+}
+.p-menu.drg-menu .p-menuitem-text,
+.p-menu.drg-menu .p-menuitem-icon {
+  color: var(--gray-900);
+}
+.p-menu.drg-menu .p-menuitem-icon {
+  display: inline-flex;
+  margin-right: 0;
+  font-size: 1.125rem;
+}
+.p-menu.drg-menu .p-menuitem-link.p-disabled {
+  opacity: 0.5;
+}
+.p-menu.drg-menu .drg-menu__link {
+  display: flex;
+  align-items: center;
+}
+.p-menu.drg-menu .drg-menu__shortcut {
+  margin-left: auto;
+  padding: 0.125rem 0.5rem;
+  border: 1px solid #e1e1e1;
+  border-radius: 4px;
+  background-color: #f5f5f5;
+  color: #898989;
+  font-family: inherit;
+  font-size: 0.75rem;
+  line-height: 1.125rem;
+  white-space: nowrap;
+}
+
+.drg-toggle-field {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid #ebebeb;
+  border-radius: 8px;
+  background-color: #ffffff;
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+.drg-toggle-field:hover:not(.drg-toggle-field--disabled) {
+  border-color: #e1e1e1;
+}
+.drg-toggle-field .p-inputswitch {
+  flex-shrink: 0;
+}
+.drg-toggle-field .p-inputswitch .p-inputswitch-slider,
+.drg-toggle-field .p-inputswitch .p-inputswitch-slider:before {
+  border-radius: 999px;
+}
+.drg-toggle-field__text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+  min-width: 0;
+}
+.drg-toggle-field__title {
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.25rem;
+  color: var(--gray-900);
+}
+.drg-toggle-field__description {
+  font-size: 0.875rem;
+  line-height: 1.125rem;
+  color: #898989;
+}
+.drg-toggle-field--checked {
+  border-color: #1F95E3;
+  background-color: #edf0fa;
+}
+.drg-toggle-field--checked:hover:not(.drg-toggle-field--disabled) {
+  border-color: #1F95E3;
+}
+.drg-toggle-field--checked .drg-toggle-field__title {
+  color: #1F95E3;
+}
+.drg-toggle-field--disabled {
+  cursor: default;
+  opacity: 0.6;
+}
+
+.drg-segmented {
+  --drg-segmented-gap: 4px;
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(var(--drg-segmented-count), minmax(0, 1fr));
+  gap: var(--drg-segmented-gap);
+  padding: var(--drg-segmented-gap);
+  border-radius: 4px;
+  background-color: #f4f7fb;
+}
+.drg-segmented__indicator {
+  position: absolute;
+  top: var(--drg-segmented-gap);
+  bottom: var(--drg-segmented-gap);
+  left: var(--drg-segmented-gap);
+  width: calc((100% - var(--drg-segmented-gap) * (var(--drg-segmented-count) + 1)) / var(--drg-segmented-count));
+  border-radius: 4px;
+  background-color: #ffffff;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+  transform: translateX(calc(var(--drg-segmented-index) * (100% + var(--drg-segmented-gap))));
+  transition: transform 0.2s ease;
+}
+@media (prefers-reduced-motion: reduce) {
+  .drg-segmented__indicator {
+    transition: none;
+  }
+}
+.drg-segmented__option {
+  position: relative;
+  min-height: 2rem;
+  padding: 0.5rem 1rem;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--bluegray-500);
+  font-family: inherit;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1rem;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+.drg-segmented__option:hover:not(:disabled):not(.drg-segmented__option--selected) {
+  color: var(--gray-900);
+}
+.drg-segmented__option:focus-visible {
+  outline: 0 none;
+  outline-offset: 0;
+  box-shadow: 0 0 0 0.1rem rgb(165.4, 212.6, 243.8);
+}
+.drg-segmented__option:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+.drg-segmented__option--selected {
+  color: #2196f3;
+}
+.drg-segmented--disabled {
+  opacity: 0.6;
+}
+.drg-segmented--disabled .drg-segmented__option:disabled {
+  opacity: 1;
+}
+
+.p-inputnumber.drg-inputnumber--compact {
+  display: inline-flex;
+  align-items: stretch;
+  height: 1.875rem;
+  border: 1px solid #e1e1e1;
+  border-radius: 6px;
+  background-color: #ffffff;
+  overflow: hidden;
+}
+.p-inputnumber.drg-inputnumber--compact .p-inputnumber-input {
+  width: 2.25rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  text-align: center;
+  font-size: 0.875rem;
+  color: var(--gray-900);
+}
+.p-inputnumber.drg-inputnumber--compact .p-inputnumber-input:enabled:focus {
+  box-shadow: none;
+}
+.p-inputnumber.drg-inputnumber--compact .p-inputnumber-button {
+  width: 1.75rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--gray-900);
+}
+.p-inputnumber.drg-inputnumber--compact .p-inputnumber-button .drg-icon {
+  font-size: 1rem;
+}
+.p-inputnumber.drg-inputnumber--compact .p-inputnumber-button:enabled:hover {
+  background-color: #f5f5f5;
+  color: var(--gray-900);
+}
+.p-inputnumber.drg-inputnumber--compact .drg-inputnumber__button--limit {
+  color: #898989;
+}
+.p-inputnumber.drg-inputnumber--compact:focus-within {
+  border-color: #1F95E3;
+}
+.p-inputnumber.drg-inputnumber--compact.p-disabled, .p-inputnumber.drg-inputnumber--compact:has(.p-inputnumber-input:disabled) {
+  opacity: 0.6;
+}
+
+.p-calendar.drg-calendar--background .p-inputtext {
+  background-color: var(--drg-calendar-bg);
+}
+
+.p-calendar.drg-calendar--background:not(.p-invalid) .p-inputtext:not(:focus):not(.p-invalid) {
+  border-color: var(--drg-calendar-bg);
+}
+
+.drg-status-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.25rem;
+  color: inherit;
+  white-space: nowrap;
+}
+.drg-status-indicator__dot {
+  flex-shrink: 0;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+}
+.drg-status-indicator--online .drg-status-indicator__dot {
+  background-color: #8bae2c;
+}
+.drg-status-indicator--offline .drg-status-indicator__dot {
+  background-color: #a83a54;
+}
+.drg-status-indicator--disconnected .drg-status-indicator__dot {
+  background-color: #d45472;
+}
+
+.drg-result {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 1.75rem 1.5rem;
+  border-radius: 6px;
+  text-align: center;
+}
+.drg-result__icon {
+  display: inline-flex;
+  margin-bottom: 0.75rem;
+}
+.drg-result__icon .drg-icon {
+  font-size: 2.5rem;
+}
+.drg-result__title {
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.5rem;
+}
+.drg-result__description {
+  margin-top: 0.25rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  color: #6c6c6c;
+}
+.drg-result__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+.drg-result--success {
+  background-color: #f1f6e5;
+  color: #5b7419;
+}
+.drg-result--error {
+  background-color: #fcf2f4;
+  color: #a83a54;
+}
+.drg-result--warning {
+  background-color: #fff3e6;
+  color: #a85a0e;
+}
+.drg-result--info {
+  background-color: #e8f5fa;
+  color: #1f6f8b;
+}
+
+.drg-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 1.5rem 1rem;
+  text-align: center;
+}
+.drg-empty-state__icon {
+  display: inline-flex;
+  margin-bottom: 0.75rem;
+  color: #898989;
+}
+.drg-empty-state__icon .drg-icon {
+  font-size: 3rem;
+}
+.drg-empty-state__title {
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.5rem;
+  color: var(--gray-900);
+}
+.drg-empty-state__description {
+  max-width: 23rem;
+  margin-top: 0.5rem;
+  font-size: 0.875rem;
+  line-height: 1.375rem;
+  color: #898989;
+}
+.drg-empty-state__action {
+  margin-top: 1rem;
+}
+
+.drg-description-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+  margin: 0;
+}
+.drg-description-list--filled {
+  padding: 1rem;
+  border-radius: 6px;
+  background-color: #f5f5f5;
+}
+
+.drg-description-item {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+.drg-description-item__label {
+  flex-shrink: 0;
+  margin: 0;
+  color: #898989;
+}
+.drg-description-item__value {
+  margin: 0;
+  font-weight: 600;
+  color: var(--gray-900);
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.drg-summary-stat {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 1rem;
+  border-radius: 8px;
+  color: var(--gray-900);
+}
+.drg-summary-stat__label {
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.25rem;
+  color: #898989;
+}
+.drg-summary-stat__value {
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 2rem;
+  font-variant-numeric: tabular-nums;
+}
+.drg-summary-stat--info {
+  background-color: #edf0fa;
+  color: #1F95E3;
+}
+.drg-summary-stat--success {
+  background-color: #f1f6e5;
+  color: #5b7419;
+}
+.drg-summary-stat--danger {
+  color: #d45472;
+}
+.drg-summary-stat--info .drg-summary-stat__label, .drg-summary-stat--success .drg-summary-stat__label, .drg-summary-stat--danger .drg-summary-stat__label {
+  color: inherit;
+}
+
+.drg-page-header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.drg-page-header__back {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 0.125rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #1a87ce;
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.25rem;
+  text-decoration: none;
+  cursor: pointer;
+}
+.drg-page-header__back .drg-icon {
+  font-size: 1.125rem;
+}
+.drg-page-header__back:hover {
+  text-decoration: underline;
+}
+.drg-page-header__back:focus-visible {
+  outline: 0 none;
+  outline-offset: 0;
+  box-shadow: 0 0 0 0.1rem rgb(165.4, 212.6, 243.8);
+  border-radius: 4px;
+}
+.drg-page-header__row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+.drg-page-header__heading {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  flex: 1;
+  min-width: 0;
+}
+.drg-page-header__title-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+.drg-page-header__title {
+  margin: 0;
+  font-size: 1.75rem;
+  font-weight: 600;
+  line-height: 2.25rem;
+  color: var(--gray-900);
+}
+.drg-page-header__subtitle {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  color: #898989;
+}
+.drg-page-header__actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.625rem;
+  flex-shrink: 0;
+}
+
+.drg-process-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+.drg-process-steps__list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.drg-process-steps__step {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+.drg-process-steps__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 1.25rem;
+  height: 1.25rem;
+}
+.drg-process-steps__icon .drg-icon {
+  font-size: 1.25rem;
+}
+.drg-process-steps__circle {
+  width: 1rem;
+  height: 1rem;
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+}
+.drg-process-steps__spinner {
+  width: 1rem;
+  height: 1rem;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: drg-process-steps-gira 0.8s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .drg-process-steps__spinner {
+    animation-duration: 2.4s;
+  }
+}
+.drg-process-steps__text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+  min-width: 0;
+}
+.drg-process-steps__title {
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.25rem;
+  color: var(--gray-900);
+}
+.drg-process-steps__description {
+  font-size: 0.75rem;
+  line-height: 1rem;
+  color: #898989;
+}
+.drg-process-steps__step--done .drg-process-steps__icon {
+  color: #8bae2c;
+}
+.drg-process-steps__step--loading .drg-process-steps__icon {
+  color: #1F95E3;
+}
+.drg-process-steps__step--error .drg-process-steps__icon {
+  color: #d45472;
+}
+.drg-process-steps__step--pending .drg-process-steps__icon, .drg-process-steps__step--pending .drg-process-steps__title {
+  color: #898989;
+}
+
+@keyframes drg-process-steps-gira {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.drg-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.drg-file-upload {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 1.75rem 1.5rem;
+  border: 1px dashed #e1e1e1;
+  border-radius: 6px;
+  background-color: #f5f5f5;
+  text-align: center;
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+.drg-file-upload:hover, .drg-file-upload--dragging {
+  border-color: #1F95E3;
+  background-color: #edf0fa;
+}
+.drg-file-upload:has(.drg-file-upload__input:focus-visible) {
+  outline: 0 none;
+  outline-offset: 0;
+  box-shadow: 0 0 0 0.1rem rgb(165.4, 212.6, 243.8);
+}
+.drg-file-upload__input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+.drg-file-upload__icon {
+  display: inline-flex;
+  margin-bottom: 0.75rem;
+  color: #1F95E3;
+}
+.drg-file-upload__icon .drg-icon {
+  font-size: 1.5rem;
+}
+.drg-file-upload__title {
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.25rem;
+  color: #1F95E3;
+}
+.drg-file-upload__hint {
+  margin-top: 0.5rem;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  color: #898989;
+}
+.drg-file-upload--disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+.drg-file-upload--disabled:hover {
+  border-color: #e1e1e1;
+  background-color: #f5f5f5;
+}
+
+.drg-file-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.625rem 1rem;
+  border: 1px solid #ebebeb;
+  border-radius: 6px;
+  background-color: #ffffff;
+}
+.drg-file-item__icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  color: #898989;
+}
+.drg-file-item__icon .drg-icon {
+  font-size: 1.25rem;
+}
+.drg-file-item__body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  flex: 1;
+  min-width: 0;
+}
+.drg-file-item__name {
+  overflow: hidden;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.drg-file-item__filename {
+  color: var(--gray-900);
+}
+.drg-file-item__size {
+  color: #898989;
+}
+.drg-file-item__error {
+  font-size: 0.75rem;
+  line-height: 1rem;
+  color: #d45472;
+}
+.drg-file-item__remove {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 1.5rem;
+  height: 1.5rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #898989;
+  cursor: pointer;
+}
+.drg-file-item__remove .drg-icon {
+  font-size: 1.125rem;
+}
+.drg-file-item__remove:hover {
+  background-color: #f5f5f5;
+  color: var(--gray-900);
+}
+.drg-file-item__remove:focus-visible {
+  outline: 0 none;
+  outline-offset: 0;
+  box-shadow: 0 0 0 0.1rem rgb(165.4, 212.6, 243.8);
+}
+
+.p-selectbutton.drg-option-card {
+  --drg-option-card-width: 12.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+}
+.p-selectbutton.drg-option-card .p-button {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  border: 1px solid #ebebeb;
+  border-radius: 6px;
+  background-color: #f5f5f5;
+  color: var(--gray-900);
+  box-shadow: none;
+  transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+}
+.p-selectbutton.drg-option-card .p-button:not(.p-disabled):not(.p-highlight):hover {
+  border-color: #1F95E3;
+  background-color: #edf0fa;
+  color: var(--gray-900);
+}
+.p-selectbutton.drg-option-card .p-button:focus-visible {
+  outline: 0 none;
+  outline-offset: 0;
+  box-shadow: 0 0 0 0.1rem rgb(165.4, 212.6, 243.8);
+}
+.p-selectbutton.drg-option-card .p-button.p-highlight, .p-selectbutton.drg-option-card .p-button.p-highlight:hover {
+  border-color: #1F95E3;
+  background-color: #1F95E3;
+  color: #ffffff;
+}
+.p-selectbutton.drg-option-card .p-button.p-highlight .drg-option-card__description, .p-selectbutton.drg-option-card .p-button.p-highlight:hover .drg-option-card__description {
+  color: #ffffff;
+}
+.p-selectbutton.drg-option-card .p-button.p-disabled {
+  opacity: 0.5;
+}
+.p-selectbutton.drg-option-card .drg-option-card__content {
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+.p-selectbutton.drg-option-card .drg-option-card__icon {
+  display: inline-flex;
+}
+.p-selectbutton.drg-option-card .drg-option-card__label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.25rem;
+}
+.p-selectbutton.drg-option-card .drg-option-card__description {
+  font-size: 0.75rem;
+  line-height: 1rem;
+  color: #898989;
+}
+.p-selectbutton.drg-option-card.drg-option-card--large .p-button {
+  width: var(--drg-option-card-width);
+  min-height: 6.875rem;
+}
+.p-selectbutton.drg-option-card.drg-option-card--large .drg-option-card__content {
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.25rem;
+  padding: 1.25rem 1rem;
+  text-align: center;
+}
+.p-selectbutton.drg-option-card.drg-option-card--large .drg-option-card__icon .drg-icon {
+  font-size: 1.5rem;
+}
+.p-selectbutton.drg-option-card.drg-option-card--compact .p-button {
+  height: 2.5rem;
+}
+.p-selectbutton.drg-option-card.drg-option-card--compact .drg-option-card__content {
+  gap: 0.5rem;
+  padding: 0 1rem;
+}
+.p-selectbutton.drg-option-card.drg-option-card--compact .drg-option-card__icon .drg-icon {
+  font-size: 1rem;
+}
+
+.drg-paginator-compact {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+.drg-paginator-compact__nav, .drg-paginator-compact__page {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2rem;
+  height: 2rem;
+  padding: 0 0.375rem;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: #6c6c6c;
+  font: inherit;
+  font-size: 0.875rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+.drg-paginator-compact__nav:hover:not(:disabled):not(.drg-paginator-compact__page--active), .drg-paginator-compact__page:hover:not(:disabled):not(.drg-paginator-compact__page--active) {
+  background-color: #f5f5f5;
+}
+.drg-paginator-compact__nav:focus-visible, .drg-paginator-compact__page:focus-visible {
+  outline: 0 none;
+  outline-offset: 0;
+  box-shadow: 0 0 0 0.1rem rgb(165.4, 212.6, 243.8);
+}
+.drg-paginator-compact__nav {
+  border-color: #e1e1e1;
+}
+.drg-paginator-compact__nav .drg-icon {
+  font-size: 1rem;
+}
+.drg-paginator-compact__nav:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.drg-paginator-compact__page--active {
+  border-color: #1F95E3;
+  background-color: #1F95E3;
+  color: #ffffff;
+  cursor: default;
+}
+.drg-paginator-compact__ellipsis {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2rem;
+  height: 2rem;
+  color: #6c6c6c;
+  font-size: 0.875rem;
+}
+
 @layer primereact {
   * {
     box-sizing: border-box;
@@ -23973,13 +25078,15 @@
   .p-float-label > .p-invalid + label {
     color: #f88c79;
   }
+  .p-icon-field-left > .p-inputtext,
   .p-icon-field-left > div > .p-inputtext {
     padding-left: 3.1rem;
   }
   .p-icon-field-left.p-float-label > label {
     left: 3.1rem;
   }
-  .p-icon-field-right > .p-inputtext {
+  .p-icon-field-right > .p-inputtext,
+  .p-icon-field-right > div > .p-inputtext {
     padding-right: 3.1rem;
   }
   ::-webkit-input-placeholder {
@@ -24020,8 +25127,13 @@
   }
   .p-icon-field > .p-input-icon {
     position: absolute;
-    top: 68%;
+    top: 50%;
     margin-top: -0.5rem;
+  }
+  .p-icon-field:has(> .drg-input-spacing) > .p-input-icon {
+    top: auto;
+    bottom: calc(0.5rem + 1px);
+    margin-top: 0;
   }
   .p-fluid .p-icon-field-left,
   .p-fluid .p-icon-field-right {
@@ -24881,8 +25993,31 @@
     font-family: var(--font-family);
     font-feature-settings: var(--font-feature-settings, normal);
     font-size: 0.875rem;
-    color: #6c6c6c;
+    color: var(--bluegray-500);
     font-weight: 500;
+  }
+  .drg-field__control {
+    display: flex;
+    flex-direction: column;
+    gap: 0.375rem;
+  }
+  .drg-field__help,
+  .drg-field__error {
+    font-size: 0.75rem;
+    line-height: 1rem;
+  }
+  .drg-field__help {
+    color: #898989;
+  }
+  .drg-field__error {
+    color: #d45472;
+  }
+  .drg-input-spacing.drg-field--invalid .p-inputtext.p-component,
+  .drg-input-spacing.drg-field--invalid .p-multiselect.p-component,
+  .drg-input-spacing.drg-field--invalid .r-dropdown__control,
+  .drg-input-spacing.drg-field--invalid .p-editor-container .ql-toolbar,
+  .drg-input-spacing.drg-field--invalid .p-editor-container .ql-container {
+    border-color: #d45472;
   }
   .p-button {
     color: #ffffff;
@@ -24964,6 +26099,11 @@
   .p-button .p-button-label {
     transition-duration: 0.3s;
   }
+  .p-button .p-button-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
   .p-button .p-button-icon-left {
     margin-right: 0.5rem;
   }
@@ -25043,338 +26183,538 @@
   .p-fluid .p-button-group .p-button {
     flex: 1;
   }
-  .p-button.p-button-secondary, .p-button-group.p-button-secondary > .p-button, .p-splitbutton.p-button-secondary > .p-button, .p-fileupload-choose.p-button-secondary {
+  .p-button.p-button-secondary,
+  .p-button-group.p-button-secondary > .p-button,
+  .p-splitbutton.p-button-secondary > .p-button,
+  .p-fileupload-choose.p-button-secondary {
     color: #ffffff;
     background: #8191a6;
     border: 1px solid #8191a6;
   }
-  .p-button.p-button-secondary:not(:disabled):hover, .p-button-group.p-button-secondary > .p-button:not(:disabled):hover, .p-splitbutton.p-button-secondary > .p-button:not(:disabled):hover, .p-fileupload-choose.p-button-secondary:not(:disabled):hover {
+  .p-button.p-button-secondary:not(:disabled):hover,
+  .p-button-group.p-button-secondary > .p-button:not(:disabled):hover,
+  .p-splitbutton.p-button-secondary > .p-button:not(:disabled):hover,
+  .p-fileupload-choose.p-button-secondary:not(:disabled):hover {
     background: rgb(111.711627907, 129.9069767442, 153.788372093);
     color: #ffffff;
     border-color: rgb(111.711627907, 129.9069767442, 153.788372093);
   }
-  .p-button.p-button-secondary:not(:disabled):focus, .p-button-group.p-button-secondary > .p-button:not(:disabled):focus, .p-splitbutton.p-button-secondary > .p-button:not(:disabled):focus, .p-fileupload-choose.p-button-secondary:not(:disabled):focus {
+  .p-button.p-button-secondary:not(:disabled):focus,
+  .p-button-group.p-button-secondary > .p-button:not(:disabled):focus,
+  .p-splitbutton.p-button-secondary > .p-button:not(:disabled):focus,
+  .p-fileupload-choose.p-button-secondary:not(:disabled):focus {
     box-shadow: 0 0 0 0.1rem rgb(204.6, 211, 219.4);
   }
-  .p-button.p-button-secondary:not(:disabled):active, .p-button-group.p-button-secondary > .p-button:not(:disabled):active, .p-splitbutton.p-button-secondary > .p-button:not(:disabled):active, .p-fileupload-choose.p-button-secondary:not(:disabled):active {
+  .p-button.p-button-secondary:not(:disabled):active,
+  .p-button-group.p-button-secondary > .p-button:not(:disabled):active,
+  .p-splitbutton.p-button-secondary > .p-button:not(:disabled):active,
+  .p-fileupload-choose.p-button-secondary:not(:disabled):active {
     background: rgb(97.6930232558, 115.2558139535, 138.3069767442);
     color: #ffffff;
     border-color: rgb(97.6930232558, 115.2558139535, 138.3069767442);
   }
-  .p-button.p-button-secondary.p-button-outlined, .p-button-group.p-button-secondary > .p-button.p-button-outlined, .p-splitbutton.p-button-secondary > .p-button.p-button-outlined, .p-fileupload-choose.p-button-secondary.p-button-outlined {
+  .p-button.p-button-secondary.p-button-outlined,
+  .p-button-group.p-button-secondary > .p-button.p-button-outlined,
+  .p-splitbutton.p-button-secondary > .p-button.p-button-outlined,
+  .p-fileupload-choose.p-button-secondary.p-button-outlined {
     background-color: transparent;
     color: #8191a6;
     border: 2px solid;
   }
-  .p-button.p-button-secondary.p-button-outlined:not(:disabled):hover, .p-button-group.p-button-secondary > .p-button.p-button-outlined:not(:disabled):hover, .p-splitbutton.p-button-secondary > .p-button.p-button-outlined:not(:disabled):hover, .p-fileupload-choose.p-button-secondary.p-button-outlined:not(:disabled):hover {
+  .p-button.p-button-secondary.p-button-outlined:not(:disabled):hover,
+  .p-button-group.p-button-secondary > .p-button.p-button-outlined:not(:disabled):hover,
+  .p-splitbutton.p-button-secondary > .p-button.p-button-outlined:not(:disabled):hover,
+  .p-fileupload-choose.p-button-secondary.p-button-outlined:not(:disabled):hover {
     background: rgba(129, 145, 166, 0.04);
     color: #8191a6;
     border: 2px solid;
   }
-  .p-button.p-button-secondary.p-button-outlined:not(:disabled):active, .p-button-group.p-button-secondary > .p-button.p-button-outlined:not(:disabled):active, .p-splitbutton.p-button-secondary > .p-button.p-button-outlined:not(:disabled):active, .p-fileupload-choose.p-button-secondary.p-button-outlined:not(:disabled):active {
+  .p-button.p-button-secondary.p-button-outlined:not(:disabled):active,
+  .p-button-group.p-button-secondary > .p-button.p-button-outlined:not(:disabled):active,
+  .p-splitbutton.p-button-secondary > .p-button.p-button-outlined:not(:disabled):active,
+  .p-fileupload-choose.p-button-secondary.p-button-outlined:not(:disabled):active {
     background: rgba(129, 145, 166, 0.16);
     color: #8191a6;
     border: 2px solid;
   }
-  .p-button.p-button-secondary.p-button-text, .p-button-group.p-button-secondary > .p-button.p-button-text, .p-splitbutton.p-button-secondary > .p-button.p-button-text, .p-fileupload-choose.p-button-secondary.p-button-text {
+  .p-button.p-button-secondary.p-button-text,
+  .p-button-group.p-button-secondary > .p-button.p-button-text,
+  .p-splitbutton.p-button-secondary > .p-button.p-button-text,
+  .p-fileupload-choose.p-button-secondary.p-button-text {
     background-color: transparent;
     color: #8191a6;
     border-color: transparent;
   }
-  .p-button.p-button-secondary.p-button-text:not(:disabled):hover, .p-button-group.p-button-secondary > .p-button.p-button-text:not(:disabled):hover, .p-splitbutton.p-button-secondary > .p-button.p-button-text:not(:disabled):hover, .p-fileupload-choose.p-button-secondary.p-button-text:not(:disabled):hover {
+  .p-button.p-button-secondary.p-button-text:not(:disabled):hover,
+  .p-button-group.p-button-secondary > .p-button.p-button-text:not(:disabled):hover,
+  .p-splitbutton.p-button-secondary > .p-button.p-button-text:not(:disabled):hover,
+  .p-fileupload-choose.p-button-secondary.p-button-text:not(:disabled):hover {
     background: rgba(129, 145, 166, 0.04);
     border-color: transparent;
     color: #8191a6;
   }
-  .p-button.p-button-secondary.p-button-text:not(:disabled):active, .p-button-group.p-button-secondary > .p-button.p-button-text:not(:disabled):active, .p-splitbutton.p-button-secondary > .p-button.p-button-text:not(:disabled):active, .p-fileupload-choose.p-button-secondary.p-button-text:not(:disabled):active {
+  .p-button.p-button-secondary.p-button-text:not(:disabled):active,
+  .p-button-group.p-button-secondary > .p-button.p-button-text:not(:disabled):active,
+  .p-splitbutton.p-button-secondary > .p-button.p-button-text:not(:disabled):active,
+  .p-fileupload-choose.p-button-secondary.p-button-text:not(:disabled):active {
     background: rgba(129, 145, 166, 0.16);
     border-color: transparent;
     color: #8191a6;
   }
-  .p-button.p-button-info, .p-button-group.p-button-info > .p-button, .p-splitbutton.p-button-info > .p-button, .p-fileupload-choose.p-button-info {
+  .p-button.p-button-info,
+  .p-button-group.p-button-info > .p-button,
+  .p-splitbutton.p-button-info > .p-button,
+  .p-fileupload-choose.p-button-info {
     color: #ffffff;
     background: #35a4cc;
     border: 1px solid #35a4cc;
   }
-  .p-button.p-button-info:not(:disabled):hover, .p-button-group.p-button-info > .p-button:not(:disabled):hover, .p-splitbutton.p-button-info > .p-button:not(:disabled):hover, .p-fileupload-choose.p-button-info:not(:disabled):hover {
+  .p-button.p-button-info:not(:disabled):hover,
+  .p-button-group.p-button-info > .p-button:not(:disabled):hover,
+  .p-splitbutton.p-button-info > .p-button:not(:disabled):hover,
+  .p-fileupload-choose.p-button-info:not(:disabled):hover {
     background: rgb(46.6256916996, 148.1051383399, 184.6743083004);
     color: #ffffff;
     border-color: rgb(46.6256916996, 148.1051383399, 184.6743083004);
   }
-  .p-button.p-button-info:not(:disabled):focus, .p-button-group.p-button-info > .p-button:not(:disabled):focus, .p-splitbutton.p-button-info > .p-button:not(:disabled):focus, .p-fileupload-choose.p-button-info:not(:disabled):focus {
+  .p-button.p-button-info:not(:disabled):focus,
+  .p-button-group.p-button-info > .p-button:not(:disabled):focus,
+  .p-splitbutton.p-button-info > .p-button:not(:disabled):focus,
+  .p-fileupload-choose.p-button-info:not(:disabled):focus {
     box-shadow: 0 0 0 0.1rem rgb(174.2, 218.6, 234.6);
   }
-  .p-button.p-button-info:not(:disabled):active, .p-button-group.p-button-info > .p-button:not(:disabled):active, .p-splitbutton.p-button-info > .p-button:not(:disabled):active, .p-fileupload-choose.p-button-info:not(:disabled):active {
+  .p-button.p-button-info:not(:disabled):active,
+  .p-button-group.p-button-info > .p-button:not(:disabled):active,
+  .p-splitbutton.p-button-info > .p-button:not(:disabled):active,
+  .p-fileupload-choose.p-button-info:not(:disabled):active {
     background: rgb(41.4450592885, 131.6490118577, 164.1549407115);
     color: #ffffff;
     border-color: rgb(41.4450592885, 131.6490118577, 164.1549407115);
   }
-  .p-button.p-button-info.p-button-outlined, .p-button-group.p-button-info > .p-button.p-button-outlined, .p-splitbutton.p-button-info > .p-button.p-button-outlined, .p-fileupload-choose.p-button-info.p-button-outlined {
+  .p-button.p-button-info.p-button-outlined,
+  .p-button-group.p-button-info > .p-button.p-button-outlined,
+  .p-splitbutton.p-button-info > .p-button.p-button-outlined,
+  .p-fileupload-choose.p-button-info.p-button-outlined {
     background-color: transparent;
     color: #35a4cc;
     border: 2px solid;
   }
-  .p-button.p-button-info.p-button-outlined:not(:disabled):hover, .p-button-group.p-button-info > .p-button.p-button-outlined:not(:disabled):hover, .p-splitbutton.p-button-info > .p-button.p-button-outlined:not(:disabled):hover, .p-fileupload-choose.p-button-info.p-button-outlined:not(:disabled):hover {
+  .p-button.p-button-info.p-button-outlined:not(:disabled):hover,
+  .p-button-group.p-button-info > .p-button.p-button-outlined:not(:disabled):hover,
+  .p-splitbutton.p-button-info > .p-button.p-button-outlined:not(:disabled):hover,
+  .p-fileupload-choose.p-button-info.p-button-outlined:not(:disabled):hover {
     background: rgba(53, 164, 204, 0.04);
     color: #35a4cc;
     border: 2px solid;
   }
-  .p-button.p-button-info.p-button-outlined:not(:disabled):active, .p-button-group.p-button-info > .p-button.p-button-outlined:not(:disabled):active, .p-splitbutton.p-button-info > .p-button.p-button-outlined:not(:disabled):active, .p-fileupload-choose.p-button-info.p-button-outlined:not(:disabled):active {
+  .p-button.p-button-info.p-button-outlined:not(:disabled):active,
+  .p-button-group.p-button-info > .p-button.p-button-outlined:not(:disabled):active,
+  .p-splitbutton.p-button-info > .p-button.p-button-outlined:not(:disabled):active,
+  .p-fileupload-choose.p-button-info.p-button-outlined:not(:disabled):active {
     background: rgba(53, 164, 204, 0.16);
     color: #35a4cc;
     border: 2px solid;
   }
-  .p-button.p-button-info.p-button-text, .p-button-group.p-button-info > .p-button.p-button-text, .p-splitbutton.p-button-info > .p-button.p-button-text, .p-fileupload-choose.p-button-info.p-button-text {
+  .p-button.p-button-info.p-button-text,
+  .p-button-group.p-button-info > .p-button.p-button-text,
+  .p-splitbutton.p-button-info > .p-button.p-button-text,
+  .p-fileupload-choose.p-button-info.p-button-text {
     background-color: transparent;
     color: #35a4cc;
     border-color: transparent;
   }
-  .p-button.p-button-info.p-button-text:not(:disabled):hover, .p-button-group.p-button-info > .p-button.p-button-text:not(:disabled):hover, .p-splitbutton.p-button-info > .p-button.p-button-text:not(:disabled):hover, .p-fileupload-choose.p-button-info.p-button-text:not(:disabled):hover {
+  .p-button.p-button-info.p-button-text:not(:disabled):hover,
+  .p-button-group.p-button-info > .p-button.p-button-text:not(:disabled):hover,
+  .p-splitbutton.p-button-info > .p-button.p-button-text:not(:disabled):hover,
+  .p-fileupload-choose.p-button-info.p-button-text:not(:disabled):hover {
     background: rgba(53, 164, 204, 0.04);
     border-color: transparent;
     color: #35a4cc;
   }
-  .p-button.p-button-info.p-button-text:not(:disabled):active, .p-button-group.p-button-info > .p-button.p-button-text:not(:disabled):active, .p-splitbutton.p-button-info > .p-button.p-button-text:not(:disabled):active, .p-fileupload-choose.p-button-info.p-button-text:not(:disabled):active {
+  .p-button.p-button-info.p-button-text:not(:disabled):active,
+  .p-button-group.p-button-info > .p-button.p-button-text:not(:disabled):active,
+  .p-splitbutton.p-button-info > .p-button.p-button-text:not(:disabled):active,
+  .p-fileupload-choose.p-button-info.p-button-text:not(:disabled):active {
     background: rgba(53, 164, 204, 0.16);
     border-color: transparent;
     color: #35a4cc;
   }
-  .p-button.p-button-success, .p-button-group.p-button-success > .p-button, .p-splitbutton.p-button-success > .p-button, .p-fileupload-choose.p-button-success {
+  .p-button.p-button-success,
+  .p-button-group.p-button-success > .p-button,
+  .p-splitbutton.p-button-success > .p-button,
+  .p-fileupload-choose.p-button-success {
     color: #ffffff;
     background: #8bae2c;
     border: 1px solid #8bae2c;
   }
-  .p-button.p-button-success:not(:disabled):hover, .p-button-group.p-button-success > .p-button:not(:disabled):hover, .p-splitbutton.p-button-success > .p-button:not(:disabled):hover, .p-fileupload-choose.p-button-success:not(:disabled):hover {
+  .p-button.p-button-success:not(:disabled):hover,
+  .p-button-group.p-button-success > .p-button:not(:disabled):hover,
+  .p-splitbutton.p-button-success > .p-button:not(:disabled):hover,
+  .p-fileupload-choose.p-button-success:not(:disabled):hover {
     background: rgb(125.1, 156.6, 39.6);
     color: #ffffff;
     border-color: rgb(125.1, 156.6, 39.6);
   }
-  .p-button.p-button-success:not(:disabled):focus, .p-button-group.p-button-success > .p-button:not(:disabled):focus, .p-splitbutton.p-button-success > .p-button:not(:disabled):focus, .p-fileupload-choose.p-button-success:not(:disabled):focus {
+  .p-button.p-button-success:not(:disabled):focus,
+  .p-button-group.p-button-success > .p-button:not(:disabled):focus,
+  .p-splitbutton.p-button-success > .p-button:not(:disabled):focus,
+  .p-fileupload-choose.p-button-success:not(:disabled):focus {
     box-shadow: 0 0 0 0.1rem rgb(212.6733944954, 231.4256880734, 161.7743119266);
   }
-  .p-button.p-button-success:not(:disabled):active, .p-button-group.p-button-success > .p-button:not(:disabled):active, .p-splitbutton.p-button-success > .p-button:not(:disabled):active, .p-fileupload-choose.p-button-success:not(:disabled):active {
+  .p-button.p-button-success:not(:disabled):active,
+  .p-button-group.p-button-success > .p-button:not(:disabled):active,
+  .p-splitbutton.p-button-success > .p-button:not(:disabled):active,
+  .p-fileupload-choose.p-button-success:not(:disabled):active {
     background: rgb(111.2, 139.2, 35.2);
     color: #ffffff;
     border-color: rgb(111.2, 139.2, 35.2);
   }
-  .p-button.p-button-success.p-button-outlined, .p-button-group.p-button-success > .p-button.p-button-outlined, .p-splitbutton.p-button-success > .p-button.p-button-outlined, .p-fileupload-choose.p-button-success.p-button-outlined {
+  .p-button.p-button-success.p-button-outlined,
+  .p-button-group.p-button-success > .p-button.p-button-outlined,
+  .p-splitbutton.p-button-success > .p-button.p-button-outlined,
+  .p-fileupload-choose.p-button-success.p-button-outlined {
     background-color: transparent;
     color: #8bae2c;
     border: 2px solid;
   }
-  .p-button.p-button-success.p-button-outlined:not(:disabled):hover, .p-button-group.p-button-success > .p-button.p-button-outlined:not(:disabled):hover, .p-splitbutton.p-button-success > .p-button.p-button-outlined:not(:disabled):hover, .p-fileupload-choose.p-button-success.p-button-outlined:not(:disabled):hover {
+  .p-button.p-button-success.p-button-outlined:not(:disabled):hover,
+  .p-button-group.p-button-success > .p-button.p-button-outlined:not(:disabled):hover,
+  .p-splitbutton.p-button-success > .p-button.p-button-outlined:not(:disabled):hover,
+  .p-fileupload-choose.p-button-success.p-button-outlined:not(:disabled):hover {
     background: rgba(139, 174, 44, 0.04);
     color: #8bae2c;
     border: 2px solid;
   }
-  .p-button.p-button-success.p-button-outlined:not(:disabled):active, .p-button-group.p-button-success > .p-button.p-button-outlined:not(:disabled):active, .p-splitbutton.p-button-success > .p-button.p-button-outlined:not(:disabled):active, .p-fileupload-choose.p-button-success.p-button-outlined:not(:disabled):active {
+  .p-button.p-button-success.p-button-outlined:not(:disabled):active,
+  .p-button-group.p-button-success > .p-button.p-button-outlined:not(:disabled):active,
+  .p-splitbutton.p-button-success > .p-button.p-button-outlined:not(:disabled):active,
+  .p-fileupload-choose.p-button-success.p-button-outlined:not(:disabled):active {
     background: rgba(139, 174, 44, 0.16);
     color: #8bae2c;
     border: 2px solid;
   }
-  .p-button.p-button-success.p-button-text, .p-button-group.p-button-success > .p-button.p-button-text, .p-splitbutton.p-button-success > .p-button.p-button-text, .p-fileupload-choose.p-button-success.p-button-text {
+  .p-button.p-button-success.p-button-text,
+  .p-button-group.p-button-success > .p-button.p-button-text,
+  .p-splitbutton.p-button-success > .p-button.p-button-text,
+  .p-fileupload-choose.p-button-success.p-button-text {
     background-color: transparent;
     color: #8bae2c;
     border-color: transparent;
   }
-  .p-button.p-button-success.p-button-text:not(:disabled):hover, .p-button-group.p-button-success > .p-button.p-button-text:not(:disabled):hover, .p-splitbutton.p-button-success > .p-button.p-button-text:not(:disabled):hover, .p-fileupload-choose.p-button-success.p-button-text:not(:disabled):hover {
+  .p-button.p-button-success.p-button-text:not(:disabled):hover,
+  .p-button-group.p-button-success > .p-button.p-button-text:not(:disabled):hover,
+  .p-splitbutton.p-button-success > .p-button.p-button-text:not(:disabled):hover,
+  .p-fileupload-choose.p-button-success.p-button-text:not(:disabled):hover {
     background: rgba(139, 174, 44, 0.04);
     border-color: transparent;
     color: #8bae2c;
   }
-  .p-button.p-button-success.p-button-text:not(:disabled):active, .p-button-group.p-button-success > .p-button.p-button-text:not(:disabled):active, .p-splitbutton.p-button-success > .p-button.p-button-text:not(:disabled):active, .p-fileupload-choose.p-button-success.p-button-text:not(:disabled):active {
+  .p-button.p-button-success.p-button-text:not(:disabled):active,
+  .p-button-group.p-button-success > .p-button.p-button-text:not(:disabled):active,
+  .p-splitbutton.p-button-success > .p-button.p-button-text:not(:disabled):active,
+  .p-fileupload-choose.p-button-success.p-button-text:not(:disabled):active {
     background: rgba(139, 174, 44, 0.16);
     border-color: transparent;
     color: #8bae2c;
   }
-  .p-button.p-button-warning, .p-button-group.p-button-warning > .p-button, .p-splitbutton.p-button-warning > .p-button, .p-fileupload-choose.p-button-warning {
+  .p-button.p-button-warning,
+  .p-button-group.p-button-warning > .p-button,
+  .p-splitbutton.p-button-warning > .p-button,
+  .p-fileupload-choose.p-button-warning {
     color: #ffffff;
     background: #ff922a;
     border: 1px solid #ff922a;
   }
-  .p-button.p-button-warning:not(:disabled):hover, .p-button-group.p-button-warning > .p-button:not(:disabled):hover, .p-splitbutton.p-button-warning > .p-button:not(:disabled):hover, .p-fileupload-choose.p-button-warning:not(:disabled):hover {
+  .p-button.p-button-warning:not(:disabled):hover,
+  .p-button-group.p-button-warning > .p-button:not(:disabled):hover,
+  .p-splitbutton.p-button-warning > .p-button:not(:disabled):hover,
+  .p-fileupload-choose.p-button-warning:not(:disabled):hover {
     background: rgb(255, 130.8014084507, 12.3);
     color: #ffffff;
     border-color: rgb(255, 130.8014084507, 12.3);
   }
-  .p-button.p-button-warning:not(:disabled):focus, .p-button-group.p-button-warning > .p-button:not(:disabled):focus, .p-splitbutton.p-button-warning > .p-button:not(:disabled):focus, .p-fileupload-choose.p-button-warning:not(:disabled):focus {
+  .p-button.p-button-warning:not(:disabled):focus,
+  .p-button-group.p-button-warning > .p-button:not(:disabled):focus,
+  .p-splitbutton.p-button-warning > .p-button:not(:disabled):focus,
+  .p-fileupload-choose.p-button-warning:not(:disabled):focus {
     box-shadow: 0 0 0 0.1rem rgb(255, 211.4, 169.8);
   }
-  .p-button.p-button-warning:not(:disabled):active, .p-button-group.p-button-warning > .p-button:not(:disabled):active, .p-splitbutton.p-button-warning > .p-button:not(:disabled):active, .p-fileupload-choose.p-button-warning:not(:disabled):active {
+  .p-button.p-button-warning:not(:disabled):active,
+  .p-button-group.p-button-warning > .p-button:not(:disabled):active,
+  .p-splitbutton.p-button-warning > .p-button:not(:disabled):active,
+  .p-fileupload-choose.p-button-warning:not(:disabled):active {
     background: rgb(237.6, 116.0112676056, 0);
     color: #ffffff;
     border-color: rgb(237.6, 116.0112676056, 0);
   }
-  .p-button.p-button-warning.p-button-outlined, .p-button-group.p-button-warning > .p-button.p-button-outlined, .p-splitbutton.p-button-warning > .p-button.p-button-outlined, .p-fileupload-choose.p-button-warning.p-button-outlined {
+  .p-button.p-button-warning.p-button-outlined,
+  .p-button-group.p-button-warning > .p-button.p-button-outlined,
+  .p-splitbutton.p-button-warning > .p-button.p-button-outlined,
+  .p-fileupload-choose.p-button-warning.p-button-outlined {
     background-color: transparent;
     color: #ff922a;
     border: 2px solid;
   }
-  .p-button.p-button-warning.p-button-outlined:not(:disabled):hover, .p-button-group.p-button-warning > .p-button.p-button-outlined:not(:disabled):hover, .p-splitbutton.p-button-warning > .p-button.p-button-outlined:not(:disabled):hover, .p-fileupload-choose.p-button-warning.p-button-outlined:not(:disabled):hover {
+  .p-button.p-button-warning.p-button-outlined:not(:disabled):hover,
+  .p-button-group.p-button-warning > .p-button.p-button-outlined:not(:disabled):hover,
+  .p-splitbutton.p-button-warning > .p-button.p-button-outlined:not(:disabled):hover,
+  .p-fileupload-choose.p-button-warning.p-button-outlined:not(:disabled):hover {
     background: rgba(255, 146, 42, 0.04);
     color: #ff922a;
     border: 2px solid;
   }
-  .p-button.p-button-warning.p-button-outlined:not(:disabled):active, .p-button-group.p-button-warning > .p-button.p-button-outlined:not(:disabled):active, .p-splitbutton.p-button-warning > .p-button.p-button-outlined:not(:disabled):active, .p-fileupload-choose.p-button-warning.p-button-outlined:not(:disabled):active {
+  .p-button.p-button-warning.p-button-outlined:not(:disabled):active,
+  .p-button-group.p-button-warning > .p-button.p-button-outlined:not(:disabled):active,
+  .p-splitbutton.p-button-warning > .p-button.p-button-outlined:not(:disabled):active,
+  .p-fileupload-choose.p-button-warning.p-button-outlined:not(:disabled):active {
     background: rgba(255, 146, 42, 0.16);
     color: #ff922a;
     border: 2px solid;
   }
-  .p-button.p-button-warning.p-button-text, .p-button-group.p-button-warning > .p-button.p-button-text, .p-splitbutton.p-button-warning > .p-button.p-button-text, .p-fileupload-choose.p-button-warning.p-button-text {
+  .p-button.p-button-warning.p-button-text,
+  .p-button-group.p-button-warning > .p-button.p-button-text,
+  .p-splitbutton.p-button-warning > .p-button.p-button-text,
+  .p-fileupload-choose.p-button-warning.p-button-text {
     background-color: transparent;
     color: #ff922a;
     border-color: transparent;
   }
-  .p-button.p-button-warning.p-button-text:not(:disabled):hover, .p-button-group.p-button-warning > .p-button.p-button-text:not(:disabled):hover, .p-splitbutton.p-button-warning > .p-button.p-button-text:not(:disabled):hover, .p-fileupload-choose.p-button-warning.p-button-text:not(:disabled):hover {
+  .p-button.p-button-warning.p-button-text:not(:disabled):hover,
+  .p-button-group.p-button-warning > .p-button.p-button-text:not(:disabled):hover,
+  .p-splitbutton.p-button-warning > .p-button.p-button-text:not(:disabled):hover,
+  .p-fileupload-choose.p-button-warning.p-button-text:not(:disabled):hover {
     background: rgba(255, 146, 42, 0.04);
     border-color: transparent;
     color: #ff922a;
   }
-  .p-button.p-button-warning.p-button-text:not(:disabled):active, .p-button-group.p-button-warning > .p-button.p-button-text:not(:disabled):active, .p-splitbutton.p-button-warning > .p-button.p-button-text:not(:disabled):active, .p-fileupload-choose.p-button-warning.p-button-text:not(:disabled):active {
+  .p-button.p-button-warning.p-button-text:not(:disabled):active,
+  .p-button-group.p-button-warning > .p-button.p-button-text:not(:disabled):active,
+  .p-splitbutton.p-button-warning > .p-button.p-button-text:not(:disabled):active,
+  .p-fileupload-choose.p-button-warning.p-button-text:not(:disabled):active {
     background: rgba(255, 146, 42, 0.16);
     border-color: transparent;
     color: #ff922a;
   }
-  .p-button.p-button-help, .p-button-group.p-button-help > .p-button, .p-splitbutton.p-button-help > .p-button, .p-fileupload-choose.p-button-help {
+  .p-button.p-button-help,
+  .p-button-group.p-button-help > .p-button,
+  .p-splitbutton.p-button-help > .p-button,
+  .p-fileupload-choose.p-button-help {
     color: #ffffff;
     background: #7654d4;
     border: 1px solid #7654d4;
   }
-  .p-button.p-button-help:not(:disabled):hover, .p-button-group.p-button-help > .p-button:not(:disabled):hover, .p-splitbutton.p-button-help > .p-button:not(:disabled):hover, .p-fileupload-choose.p-button-help:not(:disabled):hover {
+  .p-button.p-button-help:not(:disabled):hover,
+  .p-button-group.p-button-help > .p-button:not(:disabled):hover,
+  .p-splitbutton.p-button-help > .p-button:not(:disabled):hover,
+  .p-fileupload-choose.p-button-help:not(:disabled):hover {
     background: rgb(99.0504672897, 60.3476635514, 206.0523364486);
     color: #ffffff;
     border-color: rgb(99.0504672897, 60.3476635514, 206.0523364486);
   }
-  .p-button.p-button-help:not(:disabled):focus, .p-button-group.p-button-help > .p-button:not(:disabled):focus, .p-splitbutton.p-button-help > .p-button:not(:disabled):focus, .p-fileupload-choose.p-button-help:not(:disabled):focus {
+  .p-button.p-button-help:not(:disabled):focus,
+  .p-button-group.p-button-help > .p-button:not(:disabled):focus,
+  .p-splitbutton.p-button-help > .p-button:not(:disabled):focus,
+  .p-fileupload-choose.p-button-help:not(:disabled):focus {
     box-shadow: 0 0 0 0.1rem rgb(200.2, 186.6, 237.8);
   }
-  .p-button.p-button-help:not(:disabled):active, .p-button-group.p-button-help > .p-button:not(:disabled):active, .p-splitbutton.p-button-help > .p-button:not(:disabled):active, .p-fileupload-choose.p-button-help:not(:disabled):active {
+  .p-button.p-button-help:not(:disabled):active,
+  .p-button-group.p-button-help > .p-button:not(:disabled):active,
+  .p-splitbutton.p-button-help > .p-button:not(:disabled):active,
+  .p-fileupload-choose.p-button-help:not(:disabled):active {
     background: rgb(85.2037383178, 47.5813084112, 189.2186915888);
     color: #ffffff;
     border-color: rgb(85.2037383178, 47.5813084112, 189.2186915888);
   }
-  .p-button.p-button-help.p-button-outlined, .p-button-group.p-button-help > .p-button.p-button-outlined, .p-splitbutton.p-button-help > .p-button.p-button-outlined, .p-fileupload-choose.p-button-help.p-button-outlined {
+  .p-button.p-button-help.p-button-outlined,
+  .p-button-group.p-button-help > .p-button.p-button-outlined,
+  .p-splitbutton.p-button-help > .p-button.p-button-outlined,
+  .p-fileupload-choose.p-button-help.p-button-outlined {
     background-color: transparent;
     color: #7654d4;
     border: 2px solid;
   }
-  .p-button.p-button-help.p-button-outlined:not(:disabled):hover, .p-button-group.p-button-help > .p-button.p-button-outlined:not(:disabled):hover, .p-splitbutton.p-button-help > .p-button.p-button-outlined:not(:disabled):hover, .p-fileupload-choose.p-button-help.p-button-outlined:not(:disabled):hover {
+  .p-button.p-button-help.p-button-outlined:not(:disabled):hover,
+  .p-button-group.p-button-help > .p-button.p-button-outlined:not(:disabled):hover,
+  .p-splitbutton.p-button-help > .p-button.p-button-outlined:not(:disabled):hover,
+  .p-fileupload-choose.p-button-help.p-button-outlined:not(:disabled):hover {
     background: rgba(118, 84, 212, 0.04);
     color: #7654d4;
     border: 2px solid;
   }
-  .p-button.p-button-help.p-button-outlined:not(:disabled):active, .p-button-group.p-button-help > .p-button.p-button-outlined:not(:disabled):active, .p-splitbutton.p-button-help > .p-button.p-button-outlined:not(:disabled):active, .p-fileupload-choose.p-button-help.p-button-outlined:not(:disabled):active {
+  .p-button.p-button-help.p-button-outlined:not(:disabled):active,
+  .p-button-group.p-button-help > .p-button.p-button-outlined:not(:disabled):active,
+  .p-splitbutton.p-button-help > .p-button.p-button-outlined:not(:disabled):active,
+  .p-fileupload-choose.p-button-help.p-button-outlined:not(:disabled):active {
     background: rgba(118, 84, 212, 0.16);
     color: #7654d4;
     border: 2px solid;
   }
-  .p-button.p-button-help.p-button-text, .p-button-group.p-button-help > .p-button.p-button-text, .p-splitbutton.p-button-help > .p-button.p-button-text, .p-fileupload-choose.p-button-help.p-button-text {
+  .p-button.p-button-help.p-button-text,
+  .p-button-group.p-button-help > .p-button.p-button-text,
+  .p-splitbutton.p-button-help > .p-button.p-button-text,
+  .p-fileupload-choose.p-button-help.p-button-text {
     background-color: transparent;
     color: #7654d4;
     border-color: transparent;
   }
-  .p-button.p-button-help.p-button-text:not(:disabled):hover, .p-button-group.p-button-help > .p-button.p-button-text:not(:disabled):hover, .p-splitbutton.p-button-help > .p-button.p-button-text:not(:disabled):hover, .p-fileupload-choose.p-button-help.p-button-text:not(:disabled):hover {
+  .p-button.p-button-help.p-button-text:not(:disabled):hover,
+  .p-button-group.p-button-help > .p-button.p-button-text:not(:disabled):hover,
+  .p-splitbutton.p-button-help > .p-button.p-button-text:not(:disabled):hover,
+  .p-fileupload-choose.p-button-help.p-button-text:not(:disabled):hover {
     background: rgba(118, 84, 212, 0.04);
     border-color: transparent;
     color: #7654d4;
   }
-  .p-button.p-button-help.p-button-text:not(:disabled):active, .p-button-group.p-button-help > .p-button.p-button-text:not(:disabled):active, .p-splitbutton.p-button-help > .p-button.p-button-text:not(:disabled):active, .p-fileupload-choose.p-button-help.p-button-text:not(:disabled):active {
+  .p-button.p-button-help.p-button-text:not(:disabled):active,
+  .p-button-group.p-button-help > .p-button.p-button-text:not(:disabled):active,
+  .p-splitbutton.p-button-help > .p-button.p-button-text:not(:disabled):active,
+  .p-fileupload-choose.p-button-help.p-button-text:not(:disabled):active {
     background: rgba(118, 84, 212, 0.16);
     border-color: transparent;
     color: #7654d4;
   }
-  .p-button.p-button-danger, .p-button-group.p-button-danger > .p-button, .p-splitbutton.p-button-danger > .p-button, .p-fileupload-choose.p-button-danger {
+  .p-button.p-button-danger,
+  .p-button-group.p-button-danger > .p-button,
+  .p-splitbutton.p-button-danger > .p-button,
+  .p-fileupload-choose.p-button-danger {
     color: #ffffff;
     background: #d45472;
     border: 1px solid #d45472;
   }
-  .p-button.p-button-danger:not(:disabled):hover, .p-button-group.p-button-danger > .p-button:not(:disabled):hover, .p-splitbutton.p-button-danger > .p-button:not(:disabled):hover, .p-fileupload-choose.p-button-danger:not(:disabled):hover {
+  .p-button.p-button-danger:not(:disabled):hover,
+  .p-button-group.p-button-danger > .p-button:not(:disabled):hover,
+  .p-splitbutton.p-button-danger > .p-button:not(:disabled):hover,
+  .p-fileupload-choose.p-button-danger:not(:disabled):hover {
     background: rgb(206.0523364486, 60.3476635514, 94.4971962617);
     color: #ffffff;
     border-color: rgb(206.0523364486, 60.3476635514, 94.4971962617);
   }
-  .p-button.p-button-danger:not(:disabled):focus, .p-button-group.p-button-danger > .p-button:not(:disabled):focus, .p-splitbutton.p-button-danger > .p-button:not(:disabled):focus, .p-fileupload-choose.p-button-danger:not(:disabled):focus {
+  .p-button.p-button-danger:not(:disabled):focus,
+  .p-button-group.p-button-danger > .p-button:not(:disabled):focus,
+  .p-splitbutton.p-button-danger > .p-button:not(:disabled):focus,
+  .p-fileupload-choose.p-button-danger:not(:disabled):focus {
     box-shadow: 0 0 0 0.1rem rgb(237.8, 186.6, 198.6);
   }
-  .p-button.p-button-danger:not(:disabled):active, .p-button-group.p-button-danger > .p-button:not(:disabled):active, .p-splitbutton.p-button-danger > .p-button:not(:disabled):active, .p-fileupload-choose.p-button-danger:not(:disabled):active {
+  .p-button.p-button-danger:not(:disabled):active,
+  .p-button-group.p-button-danger > .p-button:not(:disabled):active,
+  .p-splitbutton.p-button-danger > .p-button:not(:disabled):active,
+  .p-fileupload-choose.p-button-danger:not(:disabled):active {
     background: rgb(189.2186915888, 47.5813084112, 80.7775700935);
     color: #ffffff;
     border-color: rgb(189.2186915888, 47.5813084112, 80.7775700935);
   }
-  .p-button.p-button-danger.p-button-outlined, .p-button-group.p-button-danger > .p-button.p-button-outlined, .p-splitbutton.p-button-danger > .p-button.p-button-outlined, .p-fileupload-choose.p-button-danger.p-button-outlined {
+  .p-button.p-button-danger.p-button-outlined,
+  .p-button-group.p-button-danger > .p-button.p-button-outlined,
+  .p-splitbutton.p-button-danger > .p-button.p-button-outlined,
+  .p-fileupload-choose.p-button-danger.p-button-outlined {
     background-color: transparent;
     color: #d45472;
     border: 2px solid;
   }
-  .p-button.p-button-danger.p-button-outlined:not(:disabled):hover, .p-button-group.p-button-danger > .p-button.p-button-outlined:not(:disabled):hover, .p-splitbutton.p-button-danger > .p-button.p-button-outlined:not(:disabled):hover, .p-fileupload-choose.p-button-danger.p-button-outlined:not(:disabled):hover {
+  .p-button.p-button-danger.p-button-outlined:not(:disabled):hover,
+  .p-button-group.p-button-danger > .p-button.p-button-outlined:not(:disabled):hover,
+  .p-splitbutton.p-button-danger > .p-button.p-button-outlined:not(:disabled):hover,
+  .p-fileupload-choose.p-button-danger.p-button-outlined:not(:disabled):hover {
     background: rgba(212, 84, 114, 0.04);
     color: #d45472;
     border: 2px solid;
   }
-  .p-button.p-button-danger.p-button-outlined:not(:disabled):active, .p-button-group.p-button-danger > .p-button.p-button-outlined:not(:disabled):active, .p-splitbutton.p-button-danger > .p-button.p-button-outlined:not(:disabled):active, .p-fileupload-choose.p-button-danger.p-button-outlined:not(:disabled):active {
+  .p-button.p-button-danger.p-button-outlined:not(:disabled):active,
+  .p-button-group.p-button-danger > .p-button.p-button-outlined:not(:disabled):active,
+  .p-splitbutton.p-button-danger > .p-button.p-button-outlined:not(:disabled):active,
+  .p-fileupload-choose.p-button-danger.p-button-outlined:not(:disabled):active {
     background: rgba(212, 84, 114, 0.16);
     color: #d45472;
     border: 2px solid;
   }
-  .p-button.p-button-danger.p-button-text, .p-button-group.p-button-danger > .p-button.p-button-text, .p-splitbutton.p-button-danger > .p-button.p-button-text, .p-fileupload-choose.p-button-danger.p-button-text {
+  .p-button.p-button-danger.p-button-text,
+  .p-button-group.p-button-danger > .p-button.p-button-text,
+  .p-splitbutton.p-button-danger > .p-button.p-button-text,
+  .p-fileupload-choose.p-button-danger.p-button-text {
     background-color: transparent;
     color: #d45472;
     border-color: transparent;
   }
-  .p-button.p-button-danger.p-button-text:not(:disabled):hover, .p-button-group.p-button-danger > .p-button.p-button-text:not(:disabled):hover, .p-splitbutton.p-button-danger > .p-button.p-button-text:not(:disabled):hover, .p-fileupload-choose.p-button-danger.p-button-text:not(:disabled):hover {
+  .p-button.p-button-danger.p-button-text:not(:disabled):hover,
+  .p-button-group.p-button-danger > .p-button.p-button-text:not(:disabled):hover,
+  .p-splitbutton.p-button-danger > .p-button.p-button-text:not(:disabled):hover,
+  .p-fileupload-choose.p-button-danger.p-button-text:not(:disabled):hover {
     background: rgba(212, 84, 114, 0.04);
     border-color: transparent;
     color: #d45472;
   }
-  .p-button.p-button-danger.p-button-text:not(:disabled):active, .p-button-group.p-button-danger > .p-button.p-button-text:not(:disabled):active, .p-splitbutton.p-button-danger > .p-button.p-button-text:not(:disabled):active, .p-fileupload-choose.p-button-danger.p-button-text:not(:disabled):active {
+  .p-button.p-button-danger.p-button-text:not(:disabled):active,
+  .p-button-group.p-button-danger > .p-button.p-button-text:not(:disabled):active,
+  .p-splitbutton.p-button-danger > .p-button.p-button-text:not(:disabled):active,
+  .p-fileupload-choose.p-button-danger.p-button-text:not(:disabled):active {
     background: rgba(212, 84, 114, 0.16);
     border-color: transparent;
     color: #d45472;
   }
-  .p-button.p-button-contrast, .p-button-group.p-button-contrast > .p-button, .p-splitbutton.p-button-contrast > .p-button {
+  .p-button.p-button-contrast,
+  .p-button-group.p-button-contrast > .p-button,
+  .p-splitbutton.p-button-contrast > .p-button {
     color: #ffffff;
     background: #3b3b3b;
     border: 1px solid #3b3b3b;
   }
-  .p-button.p-button-contrast:not(:disabled):hover, .p-button-group.p-button-contrast > .p-button:not(:disabled):hover, .p-splitbutton.p-button-contrast > .p-button:not(:disabled):hover {
+  .p-button.p-button-contrast:not(:disabled):hover,
+  .p-button-group.p-button-contrast > .p-button:not(:disabled):hover,
+  .p-splitbutton.p-button-contrast > .p-button:not(:disabled):hover {
     background: #585858;
     color: #ffffff;
     border-color: #585858;
   }
-  .p-button.p-button-contrast:not(:disabled):focus, .p-button-group.p-button-contrast > .p-button:not(:disabled):focus, .p-splitbutton.p-button-contrast > .p-button:not(:disabled):focus {
+  .p-button.p-button-contrast:not(:disabled):focus,
+  .p-button-group.p-button-contrast > .p-button:not(:disabled):focus,
+  .p-splitbutton.p-button-contrast > .p-button:not(:disabled):focus {
     box-shadow: none;
   }
-  .p-button.p-button-contrast:not(:disabled):active, .p-button-group.p-button-contrast > .p-button:not(:disabled):active, .p-splitbutton.p-button-contrast > .p-button:not(:disabled):active {
+  .p-button.p-button-contrast:not(:disabled):active,
+  .p-button-group.p-button-contrast > .p-button:not(:disabled):active,
+  .p-splitbutton.p-button-contrast > .p-button:not(:disabled):active {
     background: #6c6c6c;
     color: #ffffff;
     border-color: #6c6c6c;
   }
-  .p-button.p-button-contrast.p-button-outlined, .p-button-group.p-button-contrast > .p-button.p-button-outlined, .p-splitbutton.p-button-contrast > .p-button.p-button-outlined {
+  .p-button.p-button-contrast.p-button-outlined,
+  .p-button-group.p-button-contrast > .p-button.p-button-outlined,
+  .p-splitbutton.p-button-contrast > .p-button.p-button-outlined {
     background-color: transparent;
     color: #3b3b3b;
     border: 2px solid;
   }
-  .p-button.p-button-contrast.p-button-outlined:not(:disabled):hover, .p-button-group.p-button-contrast > .p-button.p-button-outlined:not(:disabled):hover, .p-splitbutton.p-button-contrast > .p-button.p-button-outlined:not(:disabled):hover {
+  .p-button.p-button-contrast.p-button-outlined:not(:disabled):hover,
+  .p-button-group.p-button-contrast > .p-button.p-button-outlined:not(:disabled):hover,
+  .p-splitbutton.p-button-contrast > .p-button.p-button-outlined:not(:disabled):hover {
     background: rgba(59, 59, 59, 0.04);
     color: #3b3b3b;
     border: 2px solid;
   }
-  .p-button.p-button-contrast.p-button-outlined:not(:disabled):active, .p-button-group.p-button-contrast > .p-button.p-button-outlined:not(:disabled):active, .p-splitbutton.p-button-contrast > .p-button.p-button-outlined:not(:disabled):active {
+  .p-button.p-button-contrast.p-button-outlined:not(:disabled):active,
+  .p-button-group.p-button-contrast > .p-button.p-button-outlined:not(:disabled):active,
+  .p-splitbutton.p-button-contrast > .p-button.p-button-outlined:not(:disabled):active {
     background: rgba(59, 59, 59, 0.16);
     color: #3b3b3b;
     border: 2px solid;
   }
-  .p-button.p-button-contrast.p-button-text, .p-button-group.p-button-contrast > .p-button.p-button-text, .p-splitbutton.p-button-contrast > .p-button.p-button-text {
+  .p-button.p-button-contrast.p-button-text,
+  .p-button-group.p-button-contrast > .p-button.p-button-text,
+  .p-splitbutton.p-button-contrast > .p-button.p-button-text {
     background-color: transparent;
     color: #3b3b3b;
     border-color: transparent;
   }
-  .p-button.p-button-contrast.p-button-text:not(:disabled):hover, .p-button-group.p-button-contrast > .p-button.p-button-text:not(:disabled):hover, .p-splitbutton.p-button-contrast > .p-button.p-button-text:not(:disabled):hover {
+  .p-button.p-button-contrast.p-button-text:not(:disabled):hover,
+  .p-button-group.p-button-contrast > .p-button.p-button-text:not(:disabled):hover,
+  .p-splitbutton.p-button-contrast > .p-button.p-button-text:not(:disabled):hover {
     background: rgba(59, 59, 59, 0.04);
     border-color: transparent;
     color: #3b3b3b;
   }
-  .p-button.p-button-contrast.p-button-text:not(:disabled):active, .p-button-group.p-button-contrast > .p-button.p-button-text:not(:disabled):active, .p-splitbutton.p-button-contrast > .p-button.p-button-text:not(:disabled):active {
+  .p-button.p-button-contrast.p-button-text:not(:disabled):active,
+  .p-button-group.p-button-contrast > .p-button.p-button-text:not(:disabled):active,
+  .p-splitbutton.p-button-contrast > .p-button.p-button-text:not(:disabled):active {
     background: rgba(59, 59, 59, 0.16);
     border-color: transparent;
     color: #3b3b3b;
@@ -29770,6 +31110,12 @@
     box-shadow: inset 0 -2px 0 0 #1F95E3;
   }
 }
+:where([class*=drg-outlined-], [class*=drg-rounded-]) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
 .drg-icon {
   display: flex;
   font-weight: normal;

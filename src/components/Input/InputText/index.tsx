@@ -2,7 +2,8 @@ import {
   InputText as PureInputText
 } from "primereact/inputtext";
 import type { InputTextProps } from "../../../types/local__primereact/inputtext/inputtext";
-import LabelInput from "../../Label/LabelInput";
+import InputFieldWrapper from "../../Label/InputFieldWrapper";
+import { useFieldMessage, type FieldMessageProps } from "../../Label/InputFieldWrapper/useFieldMessage";
 
 /**
  * @description
@@ -19,18 +20,32 @@ import LabelInput from "../../Label/LabelInput";
  */
 
 
-export interface InputTextDrgProps extends InputTextProps {
+export interface InputTextDrgProps extends InputTextProps, FieldMessageProps {
   title: string;
+  /** Classe extra no título (o `label`), somada a `drg-label-input`. Ex.: mudar cor, tamanho ou peso. */
+  classNameTitle?: string;
   disabled?: boolean;
 }
 
-export const InputText = (props: InputTextDrgProps) => {
+export const InputText = ({ helpText, error, classNameTitle, ...props }: InputTextDrgProps) => {
+  const field = useFieldMessage({ helpText, error, invalid: props.invalid, describedBy: props["aria-describedby"] });
 
   const { disabled } = props;
+
   return (
-    <div className="drg-input-spacing">
-      <LabelInput title={props.title} name={props.name} />
-      <PureInputText {...props} disabled={disabled} variant={disabled ? 'filled' : props.variant} />
-    </div>
+    <InputFieldWrapper
+      title={props.title}
+      classNameTitle={classNameTitle}
+      name={props.name}
+      required={props.required}
+      helpText={helpText}
+      error={error}
+      messageId={field.messageId}
+    >
+      <PureInputText {...props} disabled={disabled} variant={disabled ? 'filled' : props.variant}
+        invalid={field.invalid}
+        aria-describedby={field.describedBy}
+      />
+    </InputFieldWrapper>
   );
 };

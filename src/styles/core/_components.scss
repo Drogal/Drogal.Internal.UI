@@ -9,6 +9,25 @@
 @import './components/header/_header';
 @import './components/bgframe/_bgframe';
 @import './components/sidemenu/_sidemenu';
+@import './components/tag/_tag';
+@import './components/toast/_toast';
+@import './components/datatable/_datatable';
+@import './components/progressbar/_progressbar';
+@import './components/menu/_drg-menu';
+@import './components/input/_toggle-field';
+@import './components/input/_segmented';
+@import './components/input/_inputnumber-compact';
+@import './components/input/_calendar-background';
+@import './components/status-indicator/_status-indicator';
+@import './components/result/_result';
+@import './components/empty-state/_empty-state';
+@import './components/description-list/_description-list';
+@import './components/summary-stat/_summary-stat';
+@import './components/page-header/_page-header';
+@import './components/process-steps/_process-steps';
+@import './components/file-upload/_file-upload';
+@import './components/option-card/_option-card';
+@import './components/paginator-compact/_paginator-compact';
 
 @layer primereact {
     @import '_common';

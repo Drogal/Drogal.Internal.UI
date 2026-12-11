@@ -1,0 +1,73 @@
+// InputSwitch na variante "segmented", conforme o Figma do Sistema de Vendas (Novo cliente: Pessoa física / jurídica).
+// O destaque branco é um único elemento que desliza até a opção escolhida (--drg-segmented-index).
+.drg-segmented {
+  --drg-segmented-gap: 4px;
+
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(var(--drg-segmented-count), minmax(0, 1fr));
+  gap: var(--drg-segmented-gap);
+  padding: var(--drg-segmented-gap);
+  border-radius: 4px;
+  background-color: #f4f7fb;
+
+  &__indicator {
+    position: absolute;
+    top: var(--drg-segmented-gap);
+    bottom: var(--drg-segmented-gap);
+    left: var(--drg-segmented-gap);
+    width: calc(
+      (100% - var(--drg-segmented-gap) * (var(--drg-segmented-count) + 1)) / var(--drg-segmented-count)
+    );
+    border-radius: 4px;
+    background-color: #ffffff;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+    transform: translateX(calc(var(--drg-segmented-index) * (100% + var(--drg-segmented-gap))));
+    transition: transform 0.2s ease;
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
+  }
+
+  &__option {
+    position: relative; // acima do destaque
+    min-height: 2rem;
+    padding: 0.5rem 1rem;
+    border: 0;
+    border-radius: 4px;
+    background: transparent;
+    color: var(--bluegray-500);
+    font-family: inherit;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    line-height: 1rem;
+    cursor: pointer;
+    transition: color 0.2s ease;
+
+    &:hover:not(:disabled):not(.drg-segmented__option--selected) {
+      color: var(--gray-900);
+    }
+
+    &:focus-visible {
+      @include focused();
+    }
+
+    &:disabled {
+      cursor: default;
+      opacity: 0.5;
+    }
+
+    &--selected {
+      color: #2196f3;
+    }
+  }
+
+  &--disabled {
+    opacity: 0.6;
+
+    .drg-segmented__option:disabled {
+      opacity: 1;
+    }
+  }
+}

@@ -1,8 +1,16 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import '../../../../theme.css'
+import source from './DataTable.stories.tsx?raw';
+import { sourceDocs } from '../../BalcaoVendas/shared/source';
 import { DataTable } from '../../../../components/DataTable';
 import { Column } from 'primereact/column';
+import { useState } from 'react';
+import { Button } from '../../../../components/Button';
+import { InputNumber } from '../../../../components/Input/InputNumber';
+import { Paginator } from '../../../../components/Paginator';
+import { Tag } from '../../../../components/Tag';
+import EnumIcons from '../../../../icons/EnumIcons';
 
 // Sample data
 const products = [
@@ -190,6 +198,23 @@ const meta = {
     showGridlines: {
       control: 'boolean',
       description: 'Whether to show grid lines between cells',
+      table: {
+        type: { summary: 'boolean' },
+        defaultValue: { summary: 'false' },
+      },
+    },
+    headerVariant: {
+      control: 'select',
+      options: ['default', 'card'],
+      description: 'Formato do cabeçalho. <code>card</code>: bloco de 40px com fundo cinza-azulado, cantos arredondados e sem linha embaixo, como nas listas de Clientes e de Notas fiscais.',
+      table: {
+        type: { summary: "'default' | 'card'" },
+        defaultValue: { summary: 'default' },
+      },
+    },
+    hideRowLines: {
+      control: 'boolean',
+      description: 'Tira as linhas entre as linhas da tabela e a linha abaixo do cabeçalho, que ganha fundo cinza-azulado. Não combine com <code>showGridlines</code>.',
       table: {
         type: { summary: 'boolean' },
         defaultValue: { summary: 'false' },
@@ -626,5 +651,163 @@ export const FullFeatured: Story = {
     showGridlines: true,
     filterDisplay: 'row',
     tableStyle: { minWidth: '50rem' },
+  },
+};
+
+/*
+ * Receita das células do Sistema de Vendas (DataTable Cell Content no Figma).
+ * Não são componentes: são templates `body` de cada Column, montados com o que a lib já tem.
+ */
+interface NotaFiscal {
+  id: string;
+  numero: string;
+  serie: string;
+  venda: string;
+  status: 'Autorizada' | 'Cancelada' | 'Rejeitada';
+  quantidade: number;
+}
+
+const NOTAS: NotaFiscal[] = [
+  { id: '1', numero: '001284', serie: '001', venda: '008742', status: 'Autorizada', quantidade: 1 },
+  { id: '2', numero: '001283', serie: '001', venda: '008741', status: 'Cancelada', quantidade: 2 },
+  { id: '3', numero: '001282', serie: '001', venda: '008740', status: 'Rejeitada', quantidade: 1 },
+];
+
+const STATUS_SEVERITY = { Autorizada: 'success', Cancelada: 'secondary', Rejeitada: 'danger' } as const;
+
+/** Texto em duas linhas: principal escuro e secundário cinza. */
+const duasLinhas = (nota: NotaFiscal) => (
+  <div style={{ display: 'flex', flexDirection: 'column', gap: '0.125rem' }}>
+    <span style={{ color: 'var(--gray-900)', fontWeight: 600 }}>
+      {nota.numero} / {nota.serie}
+    </span>
+    <span style={{ color: '#898989', fontSize: '0.75rem' }}>Venda {nota.venda}</span>
+  </div>
+);
+
+const status = (nota: NotaFiscal) => <Tag value={nota.status} severity={STATUS_SEVERITY[nota.status]} />;
+
+/** Ações com botão só de ícone: sempre com aria-label. */
+const acoes = (nota: NotaFiscal) => (
+  <div style={{ display: 'flex', gap: '0.25rem' }}>
+    <Button text rounded icon={`drg-icon ${EnumIcons.Outlined.visibility}`} aria-label={`Ver nota ${nota.numero}`} />
+    <Button text rounded icon={`drg-icon ${EnumIcons.Outlined.delete}`} aria-label={`Excluir nota ${nota.numero}`} />
+  </div>
+);
+
+const CelulasExample = () => {
+  const [notas, setNotas] = useState(NOTAS);
+  const [first, setFirst] = useState(0);
+
+  const quantidade = (nota: NotaFiscal) => (
+    <InputNumber
+      compact
+      min={1}
+      value={nota.quantidade}
+      aria-label={`Quantidade da nota ${nota.numero}`}
+      onChange={(event) =>
+        setNotas((current) => current.map((item) => (item.id === nota.id ? { ...item, quantidade: event.value ?? 1 } : item)))
+      }
+    />
+  );
+
+  return (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', alignItems: 'flex-end' }}>
+      <DataTable value={notas} dataKey="id" style={{ width: '100%' }}>
+        <Column header="Nota / Série" body={duasLinhas} />
+        <Column header="Situação" body={status} />
+        <Column header="Ações" body={acoes} />
+        <Column header="Quantidade" body={quantidade} />
+      </DataTable>
+      <Paginator compact first={first} rows={10} totalRecords={1560} onPageChange={(event) => setFirst(event.first)} />
+    </div>
+  );
+};
+
+export const CelulasDoSistemaDeVendas: Story = {
+  render: () => <CelulasExample />,
+  args: { value: NOTAS },
+  parameters: {
+    layout: 'padded',
+    docs: {
+      description: {
+        story:
+          'Receita das células do Sistema de Vendas, com templates <code>body</code>: texto em duas linhas, <code>Tag</code> de situação, botões só de ícone (com <code>aria-label</code>) e <code>InputNumber</code> compacto. Abaixo, o <code>Paginator</code> compacto.',
+      },
+    },
+  },
+};
+
+
+const itensDaNota = [
+  { id: '1', descricao: 'Produto 000123', quantidade: 10, valorUnitario: 'R$ 49,90', total: 'R$ 499,00' },
+  { id: '2', descricao: 'Produto 000456', quantidade: 5, valorUnitario: 'R$ 89,90', total: 'R$ 449,50' },
+  { id: '3', descricao: 'Produto 000789', quantidade: 2, valorUnitario: 'R$ 148,70', total: 'R$ 297,40' },
+];
+
+const ItensDaNota = () => (
+  <DataTable value={itensDaNota} dataKey="id" size="small" hideRowLines tableStyle={{ minWidth: '44rem' }}>
+    <Column field="descricao" header="Descrição" />
+    <Column field="quantidade" header="Qtd." />
+    <Column field="valorUnitario" header="Valor unit." />
+    <Column field="total" header="Total" />
+  </DataTable>
+);
+
+export const SemLinhas: Story = {
+  name: 'Sem linhas entre os conteúdos',
+  render: () => <ItensDaNota />,
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'Com <code>hideRowLines</code>, a tabela fica sem as linhas entre os conteúdos e o cabeçalho se destaca pelo fundo, como em "Itens da nota" no detalhe da nota fiscal (Figma, 4.2 · Notas fiscais - Consultar detalhes).',
+      },
+      ...sourceDocs(source, ['itensDaNota', 'ItensDaNota'], '<ItensDaNota />'),
+    },
+  },
+};
+
+const clientes = [
+  { id: '1', nome: 'XV de Piracicaba S.A.F', cnpj: '48.845.115/0001-03', telefone: '(19) 98765-4321', cidade: 'Piracicaba / SP', ativo: true },
+  { id: '2', nome: 'Farmácia Santa Luzia Ltda', cnpj: '12.345.678/0001-90', telefone: '(19) 3422-5100', cidade: 'Rio Claro / SP', ativo: true },
+  { id: '3', nome: 'Clínica Vida & Saúde Ltda', cnpj: '07.654.321/0001-11', telefone: '(19) 3433-9090', cidade: 'Limeira / SP', ativo: false },
+];
+
+type Cliente = (typeof clientes)[number];
+
+const ListaDeClientes = () => (
+  <DataTable value={clientes} dataKey="id" headerVariant="card" tableStyle={{ minWidth: '50rem' }}>
+    <Column
+      header="Cliente"
+      body={(cliente: Cliente) => (
+        <div>
+          <div style={{ fontWeight: 600 }}>{cliente.nome}</div>
+          <small>CNPJ {cliente.cnpj}</small>
+        </div>
+      )}
+    />
+    <Column field="telefone" header="Telefone" />
+    <Column field="cidade" header="Cidade / UF" />
+    <Column
+      header="Status"
+      body={(cliente: Cliente) =>
+        cliente.ativo ? <Tag value="Ativo" severity="success" /> : <Tag value="Inativo" severity="secondary" variant="subtle" />
+      }
+    />
+  </DataTable>
+);
+
+export const CabecalhoCard: Story = {
+  name: 'Cabeçalho card',
+  render: () => <ListaDeClientes />,
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'Com <code>headerVariant="card"</code>, o cabeçalho vira um bloco de 40px com fundo <code>#F4F7FB</code>, cantos de 4px, sem linha embaixo e texto de 12px em <code>#5A707F</code>, como nas listas de Clientes e de Notas fiscais do Figma. As linhas da tabela não mudam; para tirá-las também, junte com <code>hideRowLines</code>.',
+      },
+      ...sourceDocs(source, ['clientes', 'Cliente', 'ListaDeClientes'], '<ListaDeClientes />'),
+    },
   },
 };
