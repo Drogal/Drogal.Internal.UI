@@ -2,6 +2,20 @@
 
 Biblioteca de componentes React dos sistemas internos da Drogal. Os componentes são feitos sobre o [PrimeReact](https://primereact.org/) e já vêm com o tema, os ícones e as fontes da Drogal.
 
+> ## ⚠️ ATENÇÃO: este pacote é PÚBLICO
+>
+> Qualquer pessoa na internet pode baixar e ler tudo o que é publicado aqui.
+>
+> **NUNCA coloque no código, nas stories ou neste README:**
+>
+> - senhas, tokens ou chaves de API
+> - endereços internos (servidores, APIs, bancos de dados)
+> - dados reais de clientes ou funcionários
+>
+> Publicou algo por engano? Troque a senha ou o token na hora. Apagar a versão do npm não resolve, porque alguém já pode ter baixado.
+>
+> [Por que o pacote é público](#por-que-o-pacote-é-público)
+
 - [Como usar no seu projeto](#como-usar-no-seu-projeto)
 - [Componentes](#componentes)
 - [Como desenvolver a lib](#como-desenvolver-a-lib)
@@ -146,38 +160,37 @@ O Storybook lê o CSS já gerado. Por isso, rode `yarn build:style` a cada mudan
 
 O pacote está como `public` no npm porque os projetos não conseguem instalar um pacote privado sem um token de acesso e um plano pago do npm. Não mude o `access` nem o `private` no `package.json`.
 
-Como qualquer pessoa pode baixar o pacote, não coloque nele senhas, tokens, endereços internos ou dados de clientes.
-
 ### Passo a passo
 
 É preciso ter acesso de publicação ao pacote no npm. O token fica no `.npmrc` local, que não vai para o Git.
 
-1. Descreva as mudanças no topo de [`src/stories/Releases.mdx`](src/stories/Releases.mdx), já com o número da nova versão.
-2. Gere o pacote:
+1. **Confira se não há senhas, tokens, endereços internos ou dados reais no que vai ser publicado.**
+2. Descreva as mudanças no topo de [`src/stories/Releases.mdx`](src/stories/Releases.mdx), já com o número da nova versão.
+3. Gere o pacote:
 
    ```bash
    yarn build:package
    ```
 
-3. Faça o commit de tudo, inclusive dos CSS gerados. O próximo passo falha se houver mudança sem commit.
-4. Suba a versão:
+4. Faça o commit de tudo, inclusive dos CSS gerados. O próximo passo falha se houver mudança sem commit.
+5. Suba a versão:
 
    ```bash
    yarn release:patch
    ```
 
-5. Publique. Quando o Yarn perguntar a nova versão, aperte Enter para manter a atual:
+6. Publique. Quando o Yarn perguntar a nova versão, aperte Enter para manter a atual:
 
    ```bash
    yarn deploy
    ```
 
-6. Envie o commit e a tag:
+7. Envie o commit e a tag:
 
    ```bash
    yarn update:tags
    ```
 
-O `yarn deploy` não faz o build. Sem o passo 2, ele publica o `dist` antigo.
+O `yarn deploy` não faz o build. Sem o passo 3, ele publica o `dist` antigo.
 
 Para gerar a imagem Docker do Storybook, veja o [guia de Docker](README-STORYBOOK.md).
