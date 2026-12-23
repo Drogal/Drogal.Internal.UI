@@ -41,8 +41,8 @@ export const Listagem: Story = {
 
 export const Detalhe: Story = {
   args: {
-    title: 'XV DE PIRACICABA S.A.F',
-    subtitle: 'CNPJ 48.845.115/0001-03 · Cliente desde 03/2021',
+    title: 'EMPRESA EXEMPLO LTDA',
+    subtitle: 'CNPJ 11.222.333/0001-00 · Cliente desde 03/2021',
     backLink: { label: 'Clientes', href: '#clientes' },
     tag: <Tag value="Ativo" severity="success" />,
     actions: (

@@ -51,7 +51,7 @@ export const SemFundo: Story = {
   args: {
     variant: 'plain',
     items: [
-      { label: 'Pagador', value: 'XV DE PIRACICABA S.A.F' },
+      { label: 'Pagador', value: 'EMPRESA EXEMPLO LTDA' },
       { label: 'Forma', value: 'PIX' },
     ],
   },

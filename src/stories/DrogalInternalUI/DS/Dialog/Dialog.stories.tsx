@@ -549,7 +549,7 @@ const NotaFiscalDialog = () => {
       <Dialog header={<NotaFiscalHeader />} visible={visible} style={{ width: '32rem' }} onHide={() => setVisible(false)}>
         <DescriptionList
           items={[
-            { label: 'Cliente', value: 'XV DE PIRACICABA S.A.F' },
+            { label: 'Cliente', value: 'EMPRESA EXEMPLO LTDA' },
             { label: 'Emissão', value: '25/11/2026 10:42' },
             { label: 'Total', value: 'R$ 3.224,16' },
           ]}

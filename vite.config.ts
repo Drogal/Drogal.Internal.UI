@@ -30,7 +30,7 @@ export default defineConfig({
     rollupOptions: {
       external: ['react', 'react/jsx-runtime'],
       input: Object.fromEntries(glob.sync('src/**/*.{ts,tsx}', {
-        ignore: ["src/**/*.d.ts"]
+        ignore: ["src/**/*.d.ts", "src/stories/**"]
       }).map((file: any) => [relative('src', file.slice(0, file.length - extname(file).length)), fileURLToPath(new URL(file, import.meta.url))])),
       output: {
         assetFileNames: 'assets/[name][extname]',

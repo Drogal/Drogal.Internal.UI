@@ -108,7 +108,7 @@ export const Filled: Story = {
     children: (
       <div className="drg-input-spacing">
         <div style={{ display: 'flex', gap: '0.75rem' }}>
-          <InputText title='Placa do veículo' placeholder="GHT4O89" style={{ width: '300px' }} />
+          <InputText title='Placa do veículo' placeholder="ABC1D23" style={{ width: '300px' }} />
           <Button label="Consultar" />
         </div>
       </div>
@@ -130,7 +130,7 @@ export const Outlined: Story = {
     variant: 'outlined',
     children: (
       <div style={{ display: 'flex', gap: '0.75rem' }}>
-        <InputText title='Placa do veículo' placeholder="GHT4O89" style={{ width: '300px' }} />
+        <InputText title='Placa do veículo' placeholder="ABC1D23" style={{ width: '300px' }} />
         <Button label="Consultar" />
       </div>
     ),
@@ -148,7 +148,7 @@ export const SemTitulo: Story = {
   args: {
     variant: 'filled',
     children: (
-      <InputText title='Placa' placeholder="GHT4O89" style={{ width: '300px' }} />
+      <InputText title='Placa' placeholder="ABC1D23" style={{ width: '300px' }} />
     ),
   },
   parameters: {

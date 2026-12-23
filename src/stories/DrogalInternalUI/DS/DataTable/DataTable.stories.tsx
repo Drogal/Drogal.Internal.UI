@@ -769,7 +769,7 @@ export const SemLinhas: Story = {
 };
 
 const clientes = [
-  { id: '1', nome: 'XV de Piracicaba S.A.F', cnpj: '48.845.115/0001-03', telefone: '(19) 98765-4321', cidade: 'Piracicaba / SP', ativo: true },
+  { id: '1', nome: 'Empresa Exemplo Ltda', cnpj: '11.222.333/0001-00', telefone: '(19) 98765-4321', cidade: 'Piracicaba / SP', ativo: true },
   { id: '2', nome: 'Farmácia Santa Luzia Ltda', cnpj: '12.345.678/0001-90', telefone: '(19) 3422-5100', cidade: 'Rio Claro / SP', ativo: true },
   { id: '3', nome: 'Clínica Vida & Saúde Ltda', cnpj: '07.654.321/0001-11', telefone: '(19) 3433-9090', cidade: 'Limeira / SP', ativo: false },
 ];

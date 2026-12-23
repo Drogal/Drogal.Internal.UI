@@ -167,7 +167,7 @@ const ListaTela = ({ filtroInicial = 'todas', notaAberta }: { filtroInicial?: Op
                 { label: 'Cliente', value: selecionada.cliente },
                 { label: 'Emissão', value: selecionada.emissao },
                 { label: 'Total', value: formatCurrency(selecionada.total) },
-                { label: 'Chave de acesso', value: '3526 1148 8451 1500 0103 6500 1000 0012 8410 0000 1284' },
+                { label: 'Chave de acesso', value: '3526 1111 2223 3300 0100 6500 1000 0012 8410 0000 1284' },
               ]}
             />
           </div>

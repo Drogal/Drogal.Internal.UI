@@ -171,7 +171,7 @@ const PagamentoConfirmadoTela = () => (
       <Result severity="success" title="Pagamento confirmado" description={`${formatCurrency(TOTAL)} recebido via PIX às 10:42`} />
       <DescriptionList
         items={[
-          { label: 'Pagador', value: 'XV DE PIRACICABA S.A.F' },
+          { label: 'Pagador', value: 'EMPRESA EXEMPLO LTDA' },
           { label: 'Instituição', value: 'Banco do Brasil' },
           { label: 'ID da transação', value: 'E18236120202611251042s0b3f' },
         ]}
