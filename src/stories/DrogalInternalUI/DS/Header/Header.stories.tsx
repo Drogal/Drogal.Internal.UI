@@ -43,7 +43,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'Componente de cabeçalho fixo da aplicação. Exibe o logo (ou nome) à esquerda, conteúdo customizável no centro via `children` e o ícone de perfil do usuário à direita. <br/><br/>Com `onMenuToggle`, abaixo de 768px aparece o botão de menu (hambúrguer) à esquerda do logo, para abrir o `SideMenu` em gaveta (veja a story **ComMenuNoCelular** e, no SideMenu, a **GavetaNoCelular**). No desktop o botão não aparece. <br/><br/>OBS: O header é responsivo e mantém a usabilidade em telas menores. Content-width: 1510px',
+          'Componente de cabeçalho fixo da aplicação. Exibe o logo (ou nome) à esquerda, conteúdo customizável no centro via `children` e o ícone de perfil do usuário à direita. <br/><br/>Com `onMenuToggle`, abaixo de 768px aparece o botão de menu (hambúrguer) no lugar do logo, para abrir o `SideMenu` em gaveta (veja a story **ComMenuNoCelular** e, no SideMenu, a **GavetaNoCelular**). No desktop o botão não aparece. <br/><br/>OBS: O header é responsivo e mantém a usabilidade em telas menores. Content-width: 100%',
       },
     },
   },
@@ -87,7 +87,7 @@ const meta = {
     onMenuToggle: {
       action: 'onMenuToggle',
       description:
-        'Com ele, abaixo de 768px aparece o botão de menu (hambúrguer) à esquerda do logo, para abrir e fechar o `SideMenu` em gaveta (`mobileOpen` e `onMobileClose` dele). No desktop o botão não aparece.',
+        'Com ele, abaixo de 768px aparece o botão de menu (hambúrguer) no lugar do logo, para abrir e fechar o `SideMenu` em gaveta (`mobileOpen` e `onMobileClose` dele). No desktop o botão não aparece.',
       table: { type: { summary: '() => void' } },
     },
     menuOpen: {
@@ -219,7 +219,7 @@ export const ComMenuNoCelular: Story = {
     docs: {
       description: {
         story:
-          'Com `onMenuToggle`, abaixo de 768px aparece o botão de menu à esquerda do logo. Ele alterna `menuOpen`, que vai no `aria-expanded` e troca o rótulo entre "Abrir menu" e "Fechar menu"; `menuId` liga o botão ao menu pelo `aria-controls`. Esta story abre na largura de celular: em telas largas o botão não aparece. Para o uso completo, com o `SideMenu` em gaveta, veja a story GavetaNoCelular do SideMenu.',
+          'Com `onMenuToggle`, abaixo de 768px aparece o botão de menu no lugar do logo. Ele alterna `menuOpen`, que vai no `aria-expanded` e troca o rótulo entre "Abrir menu" e "Fechar menu"; `menuId` liga o botão ao menu pelo `aria-controls`. Esta story abre na largura de celular: em telas largas o botão não aparece. Para o uso completo, com o `SideMenu` em gaveta, veja a story GavetaNoCelular do SideMenu.',
       },
     },
   },
