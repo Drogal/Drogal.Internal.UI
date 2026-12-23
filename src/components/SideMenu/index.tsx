@@ -49,6 +49,13 @@ export interface SideMenuProps {
    * @default 'default'
    */
   variant?: SideMenuVariant;
+  /**
+   * `bottom`: abaixo de 768px o menu vira uma barra fixa no rodapé da tela, com os itens numa linha só, de larguras
+   * iguais, ícone acima do rótulo (pensada para 3 a 5 itens). `header`, `footer` e os títulos dos grupos não aparecem
+   * nela, e `onMobileClose` é ignorado (não há gaveta). A partir de 768px vale a `variant`. Reserve o espaço no fim da
+   * página com `padding-bottom: var(--drg-side-menu-bottom-height, 0px)`.
+   */
+  mobileVariant?: "bottom";
   /** Itens soltos, sem grupo. Com `groups`, vêm antes dos grupos. */
   items?: SideMenuItem[];
   /** Itens agrupados, cada grupo com o seu título. O item ativo é procurado em todos os grupos. */
@@ -99,9 +106,12 @@ const itemKey = (item: SideMenuItem): string | number => item.id ?? item.href ??
  *
  * Com `onMobileClose`, as telas menores trocam a fila horizontal por uma gaveta,
  * aberta pelo botão de menu do `Header` (`onMenuToggle`).
+ *
+ * Com `mobileVariant="bottom"`, as telas menores mostram uma barra fixa no rodapé.
  */
 export const SideMenu = ({
   variant = "default",
+  mobileVariant,
   items = [],
   groups = [],
   activeId,
@@ -117,7 +127,8 @@ export const SideMenu = ({
   style,
 }: SideMenuProps) => {
   const groupIdPrefix = useId();
-  const drawer = onMobileClose !== undefined;
+  const bottom = mobileVariant === "bottom";
+  const drawer = !bottom && onMobileClose !== undefined;
   const open = drawer && mobileOpen;
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   // O fechar mais recente, sem fazer o efeito de abertura rodar de novo a cada render do pai.
@@ -217,6 +228,7 @@ export const SideMenu = ({
   const navClassName = [
     "drg-side-menu",
     variant === "compact" && "drg-side-menu--compact",
+    bottom && "drg-side-menu--bottom",
     sticky && "drg-side-menu--sticky",
     drawer && "drg-side-menu--drawer",
     open && "drg-side-menu--open",

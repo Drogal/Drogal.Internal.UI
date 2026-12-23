@@ -316,3 +316,90 @@
     animation: none;
   }
 }
+
+/* ── Barra inferior no celular ──────────────────────────────────────────────── */
+
+/* Com `mobileVariant="bottom"`, abaixo de 768px o menu fica fixo no rodapé, por baixo do cabeçalho (z-index 999). A
+   altura vai no `:root` para o conteúdo da página, fora do menu, reservar o espaço. */
+@media (max-width: 767px) {
+  :root {
+    --drg-side-menu-safe-area: env(safe-area-inset-bottom, 0px);
+    --drg-side-menu-bottom-height: calc(4rem + var(--drg-side-menu-safe-area));
+  }
+
+  /* Só no iOS: sem `viewport-fit=cover` no projeto, a área segura vale 0 e a barra de gestos cobriria os rótulos. */
+  @supports (-webkit-touch-callout: none) {
+    :root {
+      --drg-side-menu-safe-area: max(env(safe-area-inset-bottom, 0px), 0.75rem);
+    }
+  }
+
+  .drg-side-menu--bottom {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 998;
+    box-sizing: border-box;
+    flex-direction: row;
+    gap: 0;
+    height: var(--drg-side-menu-bottom-height);
+    padding-bottom: var(--drg-side-menu-safe-area);
+    border-top: 1px solid $shade300;
+    background: $shade000;
+
+    /* Sem caixa própria: os itens soltos e os de todos os grupos dividem a mesma linha, em larguras iguais. */
+    .drg-side-menu__list,
+    .drg-side-menu__group {
+      display: contents;
+    }
+
+    .drg-side-menu__item {
+      flex: 1 1 0;
+      min-width: 0;
+    }
+
+    .drg-side-menu__link {
+      flex-direction: column;
+      justify-content: flex-start; // ícones na mesma altura com rótulos de uma ou duas linhas
+      gap: 0.125rem;
+      min-width: 0;
+      padding: 0.375rem 0.125rem 0;
+      border-radius: 0;
+      font-size: 0.625rem;
+      line-height: 0.75rem;
+      text-align: center;
+
+      .drg-icon {
+        font-size: 1.5rem;
+      }
+
+      &:focus-visible {
+        @include focused-inset();
+      }
+
+      &--active,
+      &--active:hover,
+      &--active:focus-visible {
+        background: transparent;
+        color: var(--primary-700); // $primaryColor não tem contraste para texto pequeno no fundo branco
+      }
+    }
+
+    .drg-side-menu__label {
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis; // palavra sozinha maior que o item; as demais descem inteiras para a segunda linha
+      white-space: normal;
+    }
+
+    .drg-side-menu__group-title,
+    .drg-side-menu__header,
+    .drg-side-menu__footer {
+      display: none;
+    }
+  }
+}

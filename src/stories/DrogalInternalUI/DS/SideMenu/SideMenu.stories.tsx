@@ -105,6 +105,41 @@ function GavetaNoCelularDemo() {
   );
 }
 
+const BARRA_ITEMS: SideMenuItem[] = [
+  { id: 'acompanhamento', label: 'Acompanhamento', icon: EnumIcons.Outlined.dashboard },
+  { id: 'de-para', label: 'De/Para de departamentos', icon: EnumIcons.Outlined.swap_horiz },
+  { id: 'envios', label: 'Envio de links', icon: EnumIcons.Outlined.send },
+  { id: 'administracao', label: 'Administração', icon: EnumIcons.Outlined.settings },
+];
+
+/** O menu como barra no rodapé do celular: o conteúdo rola e reserva o espaço da barra no fim. */
+function BarraInferiorNoCelularDemo() {
+  const [ativo, setAtivo] = useState<string | number>('acompanhamento');
+  const items = BARRA_ITEMS.map((item) => ({ ...item, onClick: () => setAtivo(item.id ?? item.label) }));
+  const nome = items.find((item) => item.id === ativo)?.label;
+
+  return (
+    <div style={{ display: 'flex', flex: '0 1 100%', gap: '1rem', alignItems: 'flex-start' }}>
+      <SideMenu
+        items={items}
+        activeId={ativo}
+        variant="compact"
+        mobileVariant="bottom"
+        sticky={false}
+        ariaLabel="Barra de navegação"
+      />
+      <div style={{ flex: 1, paddingBottom: 'var(--drg-side-menu-bottom-height, 0px)' }}>
+        <p>
+          Tela escolhida: <strong>{nome}</strong>
+        </p>
+        {Array.from({ length: 20 }, (_, linha) => (
+          <p key={linha}>Registro de exemplo {linha + 1}</p>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 const meta = {
   title: 'Drogal Internal UI/DS/SideMenu',
   component: SideMenu,
@@ -120,7 +155,8 @@ const meta = {
           '<code>template</code> permite envolver o conteúdo com o <code>NavLink</code> do react-router. ' +
           'O item ativo pode vir de <code>activeId</code> ou de <code>active</code> em cada item.<br/><br/>' +
           'Dimensões ajustáveis por CSS custom properties: <code>--drg-side-menu-width</code>, ' +
-          '<code>--drg-side-menu-top</code> e <code>--drg-side-menu-gap</code>.',
+          '<code>--drg-side-menu-top</code> e <code>--drg-side-menu-gap</code>.<br/><br/>' +
+          'Com <code>mobileVariant="bottom"</code>, abaixo de 768px o menu vira uma barra fixa no rodapé da tela.',
       },
     },
   },
@@ -181,6 +217,13 @@ const meta = {
       description:
         '`compact`: coluna de 6rem com o ícone acima do rótulo e o ativo marcado por uma barra à esquerda (Sidebar do Sistema de Vendas). Vale a partir de 768px.',
       table: { type: { summary: "'default' | 'compact'" }, defaultValue: { summary: 'default' } },
+    },
+    mobileVariant: {
+      control: 'select',
+      options: [undefined, 'bottom'],
+      description:
+        '`bottom`: abaixo de 768px o menu vira uma barra fixa no rodapé, sem `header`, `footer`, títulos de grupo nem gaveta.',
+      table: { type: { summary: "'bottom'" } },
     },
   },
   decorators: [
@@ -315,6 +358,22 @@ export const GavetaNoCelular: Story = {
           'pelo botão de menu do <code>Header</code> (<code>onMenuToggle</code>, <code>menuOpen</code> e ' +
           '<code>menuId</code>). Fecha ao escolher um item, no fundo escurecido, no Esc ou no botão de fechar. ' +
           'No desktop, o botão não aparece e o menu fica ao lado do conteúdo, como sempre.',
+      },
+    },
+  },
+};
+
+export const BarraInferiorNoCelular: Story = {
+  render: () => <BarraInferiorNoCelularDemo />,
+  globals: { viewport: { value: 'mobile1', isRotated: false } },
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'Com <code>mobileVariant="bottom"</code>, abaixo de 768px o menu fica fixo no rodapé, com os itens numa ' +
+          'linha só, de larguras iguais (pensado para 3 a 5 itens). O projeto reserva o espaço no fim da página com ' +
+          '<code>padding-bottom: var(--drg-side-menu-bottom-height, 0px)</code>. No desktop vale a ' +
+          '<code>variant</code>.',
       },
     },
   },

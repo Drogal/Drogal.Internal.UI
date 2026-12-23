@@ -34,6 +34,28 @@ Os nomes de empresas, CNPJs, a chave de nota fiscal e a placa usados nos exemplo
 - README reescrito: como instalar e usar a lib, criar componentes e ícones, rodar os testes e publicar uma versão.
 - Página de Introdução com o nome certo do pacote, `@drogal/drogal.internal.ui`. O antigo, `drogal.internal.ui`, foi removido do npm.
 
+### SideMenu: barra inferior no celular
+
+Nova prop opcional `mobileVariant="bottom"`. Abaixo de 768px o menu fica fixo no rodapé da tela, com os itens numa linha só, de larguras iguais, e o ícone acima do rótulo. Funciona melhor com 3 a 5 itens. A partir de 768px vale a `variant`. Sem a prop, nada muda.
+
+```tsx
+<SideMenu variant="compact" mobileVariant="bottom" items={items} />
+```
+
+A barra cobre o fim da página se o projeto não reservar o espaço. Use a variável `--drg-side-menu-bottom-height`, que já soma a área segura do aparelho. Ela só existe abaixo de 768px, por isso o valor de reserva:
+
+```css
+.conteudo {
+  padding-bottom: var(--drg-side-menu-bottom-height, 0px);
+}
+```
+
+O conteúdo de `header` e `footer` não aparece na barra (um "Sair" passado em `items` aparece como os demais), e `onMobileClose` é ignorado. Itens com `template` precisam usar o `className` entregue pela lib para receber o estilo.
+
+Prefira rótulos curtos. O que não cabe numa linha desce para a segunda, e só depois disso é cortado com reticências.
+
+No iPhone, a barra já deixa uma folga para a barra de gestos. Com `viewport-fit=cover` na meta viewport do projeto, ela usa a área segura inteira do aparelho.
+
 ---
 
 ## 0.0.43 (03/12/2026)
