@@ -17,14 +17,7 @@
 .drg-wrapper-header {
   display: flex;
   align-items: center;
-  width: 1510px;
-  margin: 0 auto;
-
-  @media screen and (max-width: 1509px) {
-    width: 100%;
-  }
-
-  ;
+  width: 100%;
 }
 
 .drg-header-spacer {
@@ -95,10 +88,19 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  height: 80px;
-  min-width: 80px;
-  padding: 0 var(--content-padding);
+  height: 5rem;
+  min-width: 7.5rem;
+  padding: 0 0.4rem;
+  flex-shrink: 0;
+  background: var(--gray-800);
   cursor: pointer;
+}
+
+/* No celular, o botão de menu fica no lugar do logo. */
+@media (max-width: 767px) {
+  .drg-header-menu-button + .drg-logo {
+    display: none;
+  }
 }
 
 .drg-logo-img {

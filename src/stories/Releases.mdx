@@ -19,7 +19,15 @@ O que mudou em cada versão, da mais nova para a mais antiga. A cada versão pub
 
 ## 0.0.44 (23/12/2026)
 
-Nenhum componente mudou. Quem só atualizar a versão não vê nada mudar na tela.
+O Header mudou de visual. Quem atualizar a versão vê a diferença na tela.
+
+### Header: fundo próprio no logo
+
+O logo agora fica em um bloco mais escuro (`--gray-800`) que o resto do header, com 7.5rem de largura por 5rem de altura. Em telas acima de 1510px o header passa a ocupar a largura toda, e o bloco do logo fica encostado na borda esquerda.
+
+No celular (abaixo de 768px), quando o header tem o botão de menu (`onMenuToggle`), o logo não aparece mais. Sem o botão, ele continua lá.
+
+Se o projeto define um `min-width` próprio em `.drg-logo`, remova para o bloco ter os 7.5rem.
 
 ### Pacote sem as stories
 

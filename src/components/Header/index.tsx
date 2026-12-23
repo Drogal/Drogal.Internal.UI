@@ -24,7 +24,7 @@ export interface HeaderProps {
    */
   end?: React.ReactNode;
   /**
-   * Com ele, abaixo de 768px aparece o botão de menu (hambúrguer), à esquerda do logo, para abrir o `SideMenu` em
+   * Com ele, abaixo de 768px aparece o botão de menu (hambúrguer), no lugar do logo, para abrir o `SideMenu` em
    * gaveta (`mobileOpen` e `onMobileClose` dele). No desktop o botão não aparece.
    */
   onMenuToggle?: () => void;
