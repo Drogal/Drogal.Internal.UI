@@ -142,6 +142,14 @@ O Storybook lê o CSS já gerado. Por isso, rode `yarn build:style` a cada mudan
 
 ## Como publicar uma versão
 
+### Por que o pacote é público
+
+O pacote está como `public` no npm porque os projetos não conseguem instalar um pacote privado sem um token de acesso e um plano pago do npm. Não mude o `access` nem o `private` no `package.json`.
+
+Como qualquer pessoa pode baixar o pacote, não coloque nele senhas, tokens, endereços internos ou dados de clientes.
+
+### Passo a passo
+
 É preciso ter acesso de publicação ao pacote no npm. O token fica no `.npmrc` local, que não vai para o Git.
 
 1. Descreva as mudanças no topo de [`src/stories/Releases.mdx`](src/stories/Releases.mdx), já com o número da nova versão.
