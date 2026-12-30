@@ -97,4 +97,12 @@
     &.p-invalid > .p-inputswitch-slider {
         @include invalid-input();
     }
+
+    // Variante "rounded": switch em pílula, com a bolinha redonda.
+    &.drg-inputswitch--rounded .p-inputswitch-slider {
+        &,
+        &:before {
+            border-radius: 999px;
+        }
+    }
 }

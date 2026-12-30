@@ -3,7 +3,7 @@ import { InputSwitch as PureInputSwitch } from "primereact/inputswitch";
 import type { InputSwitchProps } from "../../../types/local__primereact/inputswitch/inputswitch";
 import InputFieldWrapper from "../../Label/InputFieldWrapper";
 
-export type InputSwitchVariant = "default" | "card" | "segmented";
+export type InputSwitchVariant = "default" | "rounded" | "card" | "segmented";
 
 export interface InputSwitchOption {
   label: ReactNode;
@@ -12,12 +12,12 @@ export interface InputSwitchOption {
 }
 
 export interface InputSwitchDrgProps extends Omit<InputSwitchProps, "checked"> {
-  /** Valor do switch. Obrigatório no `default` e no `card`; não é usado no `segmented`. */
+  /** Valor do switch. Obrigatório no `default`, no `rounded` e no `card`; não é usado no `segmented`. */
   checked?: boolean;
-  /** Rótulo. No `default` fica acima do switch; no `card`, ao lado, como título. */
+  /** Rótulo. No `default` e no `rounded` fica acima do switch; no `card`, ao lado, como título. */
   title?: string;
   /**
-   * Classe extra no título. No `default` e no `segmented` vai no `label` (somada a `drg-label-input`);
+   * Classe extra no título. No `default`, no `rounded` e no `segmented` vai no `label` (somada a `drg-label-input`);
    * no `card`, no título da caixa (somada a `drg-toggle-field__title`).
    */
   classNameTitle?: string;
@@ -25,6 +25,7 @@ export interface InputSwitchDrgProps extends Omit<InputSwitchProps, "checked"> {
   description?: string;
   /**
    * `default`: label acima do switch.
+   * `rounded`: igual ao `default`, com o switch em pílula e a bolinha redonda.
    * `card`: caixa clicável com o switch à esquerda, título e descrição (Toggle Field, ex.: "Dividir pagamento").
    * `segmented`: uma opção entre duas ou mais (`options`), com o destaque deslizando até a escolhida
    * (ex.: "Pessoa física" / "Pessoa jurídica").
@@ -47,6 +48,8 @@ export interface InputSwitchDrgProps extends Omit<InputSwitchProps, "checked"> {
  *
  * Na variante `default`, adiciona um wrapper com label opcional,
  * exibido quando a propriedade `title` é informada.
+ *
+ * A variante `rounded` funciona como a `default`, com o switch em pílula.
  *
  * Na variante `card` (Toggle Field), a caixa inteira é o rótulo do switch:
  * clicar em qualquer parte alterna o valor. Ligado, a caixa fica azul.
@@ -142,9 +145,13 @@ export const InputSwitch = ({
     );
   }
 
+  const className = [variant === "rounded" ? "drg-inputswitch--rounded" : "", props.className]
+    .filter(Boolean)
+    .join(" ");
+
   return (
     <InputFieldWrapper title={title} classNameTitle={classNameTitle} name={props.name}>
-      <PureInputSwitch {...props} checked={props.checked ?? false} />
+      <PureInputSwitch {...props} className={className} checked={props.checked ?? false} />
     </InputFieldWrapper>
   );
 };

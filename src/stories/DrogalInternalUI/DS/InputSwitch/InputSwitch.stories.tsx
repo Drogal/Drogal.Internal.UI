@@ -12,7 +12,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'Alterna um valor ligado/desligado. Na variante <strong>card</strong> (Toggle Field), a caixa inteira é clicável e mostra título e descrição; ligada, fica azul.',
+          'Alterna um valor ligado/desligado. Na variante <strong>rounded</strong>, o switch fica em pílula. Na variante <strong>card</strong> (Toggle Field), a caixa inteira é clicável e mostra título e descrição; ligada, fica azul.',
       },
     },
   },
@@ -20,12 +20,12 @@ const meta = {
   argTypes: {
     classNameTitle: {
       control: 'text',
-      description: 'Classe extra no título. No <code>default</code> e no <code>segmented</code> vai no <code>label</code>; no <code>card</code>, no título da caixa (ex.: <code>text-primary font-bold</code>).',
+      description: 'Classe extra no título. No <code>default</code>, no <code>rounded</code> e no <code>segmented</code> vai no <code>label</code>; no <code>card</code>, no título da caixa (ex.: <code>text-primary font-bold</code>).',
       table: { type: { summary: 'string' } },
     },
     title: {
       control: 'text',
-      description: 'Rótulo. No `default` fica acima do switch; no `card`, ao lado, como título.',
+      description: 'Rótulo. No `default` e no `rounded` fica acima do switch; no `card`, ao lado, como título.',
       table: { type: { summary: 'string' } },
     },
     description: {
@@ -35,9 +35,9 @@ const meta = {
     },
     variant: {
       control: 'select',
-      options: ['default', 'card', 'segmented'],
+      options: ['default', 'rounded', 'card', 'segmented'],
       description: 'Variante visual',
-      table: { type: { summary: "'default' | 'card' | 'segmented'" }, defaultValue: { summary: 'default' } },
+      table: { type: { summary: "'default' | 'rounded' | 'card' | 'segmented'" }, defaultValue: { summary: 'default' } },
     },
     options: {
       control: 'object',
@@ -82,6 +82,23 @@ export const Primary: Story = {
 export const ComTitulo: Story = {
   args: { title: 'Notificações', checked: true },
   render: (args) => <Controlled {...args} />,
+};
+
+export const Arredondado: Story = {
+  args: { variant: 'rounded', checked: true },
+  render: (args) => <Controlled {...args} />,
+  parameters: {
+    docs: {
+      description: {
+        story: 'Variante <code>rounded</code>: mesmo tamanho e cores do <code>default</code>, em pílula e com a bolinha redonda.',
+      },
+    },
+  },
+};
+
+export const ArredondadoDesabilitado: Story = {
+  args: { ...Arredondado.args, disabled: true },
+  render: Arredondado.render,
 };
 
 export const ToggleField: Story = {

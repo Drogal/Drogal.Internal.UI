@@ -25104,6 +25104,9 @@
   .p-inputswitch.p-invalid > .p-inputswitch-slider {
     border-color: #f88c79;
   }
+  .p-inputswitch.drg-inputswitch--rounded .p-inputswitch-slider, .p-inputswitch.drg-inputswitch--rounded .p-inputswitch-slider:before {
+    border-radius: 999px;
+  }
   .p-inputtext {
     font-family: var(--font-family);
     font-feature-settings: var(--font-feature-settings, normal);
